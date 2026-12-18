@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['savenet_0',['savenet',['../classnetrunner_1_1_net_runner.html#ae30ccb373ce29b29aa4d6a75ba1851b2',1,'netrunner::NetRunner']]],
-  ['set_5flayer_5fvalues_1',['set_layer_values',['../classnetrunner_1_1_net_layer.html#a8d21747e1999f547329b4d51bd65aa5a',1,'netrunner::NetLayer']]],
-  ['step_5fepoch_2',['step_epoch',['../classnetrunner_1_1_net_runner.html#a8f881657bb8bcb7503fab88d92e0e84f',1,'netrunner::NetRunner']]]
+  ['reset_5fgame_0',['reset_game',['../classsolitaire_1_1_solitaire.html#a8b0244efbabf0a7991734c987a48e8c0',1,'solitaire::Solitaire']]],
+  ['run_5fgame_1',['run_game',['../classsolitaire_1_1_solitaire.html#a63722373be9454391ea04a06b6897d85',1,'solitaire::Solitaire']]],
+  ['run_5fsolver_2',['run_solver',['../classsolitairesolver_1_1_solitaire_solver.html#ad7600b47115646ecb5e623fd58ff1e62',1,'solitairesolver::SolitaireSolver']]]
 ];

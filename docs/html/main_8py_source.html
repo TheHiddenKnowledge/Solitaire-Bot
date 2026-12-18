@@ -94,20 +94,17 @@ $(function(){initNavTree('main_8py_source.html','',''); });
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">import</span> solitaire</div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="keyword">import</span> solitairesolver</div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>GAME = <a class="code hl_class" href="classsolitaire_1_1_solitaire.html">solitaire.Solitaire</a>()</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>SOLVER = <a class="code hl_class" href="classsolitairesolver_1_1_solitaire_solver.html">solitairesolver.SolitaireSolver</a>(GAME)</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"># Comment as needed</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>GAME = <a class="code hl_class" href="classsolitaire_1_1_solitaire.html">solitaire.Solitaire</a>(disable_render=<span class="keyword">True</span>, disable_clicks=<span class="keyword">True</span>)</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>PARAMS = <a class="code hl_class" href="classsolitairesolver_1_1_solver_params.html">solitairesolver.SolverParams</a>(linear_decay=<span class="keyword">False</span>)</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>SOLVER = <a class="code hl_class" href="classsolitairesolver_1_1_solitaire_solver.html">solitairesolver.SolitaireSolver</a>(GAME, PARAMS, metric_mode=<span class="keyword">True</span>,</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>                                         save_results=<span class="keyword">False</span>)</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"># SOLVER.gather_training()</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"># SOLVER.run_solver(5, 100)</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"># SOLVER.train_net(10000)</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"># SOLVER.test_net()</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>SOLVER.play_game()</div>
-<div class="ttc" id="aclasssolitaire_1_1_solitaire_html"><div class="ttname"><a href="classsolitaire_1_1_solitaire.html">solitaire.Solitaire</a></div><div class="ttdoc">Contains methods and attributes used for running solitaire.</div><div class="ttdef"><b>Definition</b> <a href="solitaire_8py_source.html#l00022">solitaire.py:22</a></div></div>
-<div class="ttc" id="aclasssolitairesolver_1_1_solitaire_solver_html"><div class="ttname"><a href="classsolitairesolver_1_1_solitaire_solver.html">solitairesolver.SolitaireSolver</a></div><div class="ttdoc">Contains functions for training and running the neural net.</div><div class="ttdef"><b>Definition</b> <a href="solitairesolver_8py_source.html#l00045">solitairesolver.py:45</a></div></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>SOLVER.train_dqn(100, 80)</div>
+<div class="ttc" id="aclasssolitaire_1_1_solitaire_html"><div class="ttname"><a href="classsolitaire_1_1_solitaire.html">solitaire.Solitaire</a></div><div class="ttdoc">Contains methods and attributes used for running solitaire.</div><div class="ttdef"><b>Definition</b> <a href="solitaire_8py_source.html#l00024">solitaire.py:24</a></div></div>
+<div class="ttc" id="aclasssolitairesolver_1_1_solitaire_solver_html"><div class="ttname"><a href="classsolitairesolver_1_1_solitaire_solver.html">solitairesolver.SolitaireSolver</a></div><div class="ttdoc">Contains functions for training and running the neural net.</div><div class="ttdef"><b>Definition</b> <a href="solitairesolver_8py_source.html#l00087">solitairesolver.py:87</a></div></div>
+<div class="ttc" id="aclasssolitairesolver_1_1_solver_params_html"><div class="ttname"><a href="classsolitairesolver_1_1_solver_params.html">solitairesolver.SolverParams</a></div><div class="ttdoc">Structure used for defining solver parameters.</div><div class="ttdef"><b>Definition</b> <a href="solitairesolver_8py_source.html#l00039">solitairesolver.py:39</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

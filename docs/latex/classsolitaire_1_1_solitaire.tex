@@ -8,12 +8,28 @@ Contains methods and attributes used for running solitaire.
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classsolitaire_1_1_solitaire_aa801f71592110467b0541837c57f1b08}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a9b0a044afa79ac42978f898f2e46c7bf}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, \mbox{\hyperlink{classsolitaire_1_1_solitaire_a95a2616ae8cb7a15838056f9fc7ce6ee}{disable\+\_\+render}}=False, disable\+\_\+clicks=False)
 \item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a8b0244efbabf0a7991734c987a48e8c0}{reset\+\_\+game}} (self)
+\begin{DoxyCompactList}\small\item\em Shuffles the cards and resets the game. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a7b152383d619f0bd27408f3062dffe51}{increment\+\_\+stock}} (self)
+\begin{DoxyCompactList}\small\item\em Increments the stock pile. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a16d183260cda2d6436f63626b8b10c53}{can\+\_\+card\+\_\+move}} (self)
+\begin{DoxyCompactList}\small\item\em Checks if the selected card can be moved to designated location. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_aec1f55d60a14baa076a091adaa1f6f6a}{move\+\_\+cards}} (self)
+\begin{DoxyCompactList}\small\item\em Moves card(s) from one place to another. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a49c4fd28049283f38e9f8f628971a3e4}{get\+\_\+move\+\_\+score}} (self)
+\begin{DoxyCompactList}\small\item\em Gets the score increment for the game based on the last move. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_a63722373be9454391ea04a06b6897d85}{run\+\_\+game}} (self)
-\begin{DoxyCompactList}\small\item\em Runs the game (must be in a continuous loop). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Runs the game logic (must be in a loop). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a63648e2f86bb48d228f643a483ba3a66}{draw\+\_\+game}} (self)
+\begin{DoxyCompactList}\small\item\em Draws the entire game (must be in a loop). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_a95a2616ae8cb7a15838056f9fc7ce6ee}{disable\+\_\+render}} = disable\+\_\+render
+\begin{DoxyCompactList}\small\item\em Clock object for pygame. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitaire_1_1_solitaire_acea426003afd5b524c3da242a59b210e}{disable\+\_\+clicks}} = disable\+\_\+clicks
 \item 
 list \mbox{\hyperlink{classsolitaire_1_1_solitaire_ae70035c178f2e6fb8b864ae274fa9ae3}{cards}}
 \begin{DoxyCompactList}\small\item\em Array of card objects. \end{DoxyCompactList}\item 
@@ -25,6 +41,8 @@ list \mbox{\hyperlink{classsolitaire_1_1_solitaire_a23256345f07709a75f55b5b77b34
 \begin{DoxyCompactList}\small\item\em Destination entity struct. \end{DoxyCompactList}\item 
 list \mbox{\hyperlink{classsolitaire_1_1_solitaire_a175d1cc441a3a1e92565ec85f40c9096}{tableau}}
 \begin{DoxyCompactList}\small\item\em Array of card indexes in the tableau. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classsolitaire_1_1_solitaire_ae535279e3b0fb276d3ab2f0db0d08bac}{card\+\_\+flipped}}
+\begin{DoxyCompactList}\small\item\em Boolean for tracking if a card was flipped in the tableau. \end{DoxyCompactList}\item 
 list \mbox{\hyperlink{classsolitaire_1_1_solitaire_a34dae9c96768b7645807c7e0f9c693d8}{stock}}
 \begin{DoxyCompactList}\small\item\em Array of card indices in the stock. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classsolitaire_1_1_solitaire_aaa74ca9d7c965c640f61aceb7874adc8}{stock\+\_\+idx}}
@@ -33,13 +51,13 @@ list \mbox{\hyperlink{classsolitaire_1_1_solitaire_ab9a3347a773973f19f2f7c01239a
 \begin{DoxyCompactList}\small\item\em Array of foundation card indices. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classsolitaire_1_1_solitaire_a2943b8a79afa18d8f25026a7be7ffc78}{move\+\_\+made}}
 \begin{DoxyCompactList}\small\item\em Boolean that tracks if a move was made. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classsolitaire_1_1_solitaire_a3686d5df266f720becfffcf7140547fe}{score}}
+\begin{DoxyCompactList}\small\item\em Score tracking variable. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classsolitaire_1_1_solitaire_a210dd14bb399534960bada41a94e8bba}{win}}
 \begin{DoxyCompactList}\small\item\em Game win status. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classsolitaire_1_1_solitaire_a906c5eb20f5ff1d2c3ff3fda545404d3}{\+\_\+\+\_\+reset\+\_\+game}} (self)
-\begin{DoxyCompactList}\small\item\em Shuffles the cards and resets the game. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_a45c43ccb8a706b113edc625b476642cf}{\+\_\+\+\_\+get\+\_\+card\+\_\+positions}} (self)
 \begin{DoxyCompactList}\small\item\em Gets all card positions. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_ac78614f68d6a7d9020d2ebca9362c6cd}{\+\_\+\+\_\+draw\+\_\+game}} (self)
@@ -50,18 +68,10 @@ bool \mbox{\hyperlink{classsolitaire_1_1_solitaire_a210dd14bb399534960bada41a94e
 \begin{DoxyCompactList}\small\item\em Clears all selected cards. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_a655af946b5c7c09216d69476bfd5932e}{\+\_\+\+\_\+select\+\_\+cards}} (self)
 \begin{DoxyCompactList}\small\item\em Selects card code-\/wise per card type. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitaire_1_1_solitaire_a90da70b00b5a1f5455b5a85ceaf32227}{\+\_\+\+\_\+increment\+\_\+stock}} (self)
-\begin{DoxyCompactList}\small\item\em Increments the stock pile. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitaire_1_1_solitaire_a5b863de6d73352273c54a20e15998eb4}{\+\_\+\+\_\+can\+\_\+card\+\_\+move}} (self)
-\begin{DoxyCompactList}\small\item\em Checks if the selected card can be moved to designated location. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitaire_1_1_solitaire_a5145d6676be8869c5d3cf2c9bbceb533}{\+\_\+\+\_\+move\+\_\+cards}} (self)
-\begin{DoxyCompactList}\small\item\em Moves card(s) from one place to another. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_a7a9988744ef53b658a2f3ab9bd8b2e57}{\+\_\+\+\_\+get\+\_\+clicked}} (self, cursor)
 \begin{DoxyCompactList}\small\item\em Gets the clicked card or pile. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_a8a2bbba07e8327a57472a47868f5723a}{\+\_\+\+\_\+click\+\_\+handler}} (self, cursor)
 \begin{DoxyCompactList}\small\item\em Handler for the left click event. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitaire_1_1_solitaire_ad99f005cebb04fb72d0288bab4b8538f}{\+\_\+\+\_\+get\+\_\+score}} (self)
-\begin{DoxyCompactList}\small\item\em Gets the score for the game based on the last move. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classsolitaire_1_1_solitaire_a7fd64dfcd8fe54010a07e7d70501730f}{\+\_\+\+\_\+get\+\_\+game\+\_\+win}} (self)
 \begin{DoxyCompactList}\small\item\em Checks if the game is won. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Attributes}
@@ -93,16 +103,12 @@ list \mbox{\hyperlink{classsolitaire_1_1_solitaire_a77198c2e31dc43b637a7a134c63e
 \begin{DoxyCompactList}\small\item\em Array of tableau start rectangle objects. \end{DoxyCompactList}\item 
 list \mbox{\hyperlink{classsolitaire_1_1_solitaire_ad0414bef0cceea137aeed2a663840a51}{\+\_\+\+\_\+tableau\+\_\+positions}}
 \begin{DoxyCompactList}\small\item\em Array of tableau card positions. \end{DoxyCompactList}\item 
-bool \mbox{\hyperlink{classsolitaire_1_1_solitaire_a5dc419bef210d3e503f6b29e1c38460a}{\+\_\+\+\_\+card\+\_\+flipped}}
-\begin{DoxyCompactList}\small\item\em Boolean for tracking if a card was flipped in the tableau. \end{DoxyCompactList}\item 
 list \mbox{\hyperlink{classsolitaire_1_1_solitaire_a470acd10151889354e280f89f5ba71dc}{\+\_\+\+\_\+stock\+\_\+rects}}
 \begin{DoxyCompactList}\small\item\em Array of stock rectangle objects. \end{DoxyCompactList}\item 
 list \mbox{\hyperlink{classsolitaire_1_1_solitaire_a85d8ca806eefe0803b42ac43db8645cb}{\+\_\+\+\_\+found\+\_\+rects}}
 \begin{DoxyCompactList}\small\item\em Array of foundation rectangle objects. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classsolitaire_1_1_solitaire_a1255740422df0839d2e2ba76584e5b7f}{\+\_\+\+\_\+moves}}
 \begin{DoxyCompactList}\small\item\em Moves tracking variable. \end{DoxyCompactList}\item 
-int \mbox{\hyperlink{classsolitaire_1_1_solitaire_a891a62b620e195205e26e469e4027e9c}{\+\_\+\+\_\+score}}
-\begin{DoxyCompactList}\small\item\em Score tracking variable. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{classsolitaire_1_1_solitaire_a84753124f7cc3a340a3094abce1f0800}{\+\_\+\+\_\+time}}
 \begin{DoxyCompactList}\small\item\em Time tracking variable. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classsolitaire_1_1_solitaire_a173546a58b7abd4d7804921ab70e1caa}{\+\_\+\+\_\+time\+\_\+deduct}}
@@ -116,53 +122,38 @@ list \mbox{\hyperlink{classsolitaire_1_1_solitaire_ac4e55aaa1d7adcb6c5f3198e5ed4
 \doxysubsection{Detailed Description}
 Contains methods and attributes used for running solitaire. 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00022}{22}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00024}{24}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 
 
 \label{doc-constructors}
 \Hypertarget{classsolitaire_1_1_solitaire_doc-constructors}
 \doxysubsection{Constructor \& Destructor Documentation}
-\Hypertarget{classsolitaire_1_1_solitaire_aa801f71592110467b0541837c57f1b08}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_init\_\_@{\_\_init\_\_}}
+\Hypertarget{classsolitaire_1_1_solitaire_a9b0a044afa79ac42978f898f2e46c7bf}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_init\_\_@{\_\_init\_\_}}
 \index{\_\_init\_\_@{\_\_init\_\_}!solitaire.Solitaire@{solitaire.Solitaire}}
 \doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_aa801f71592110467b0541837c57f1b08} 
-solitaire.\+Solitaire.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a9b0a044afa79ac42978f898f2e46c7bf} 
+solitaire.\+Solitaire.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{disable\+\_\+render}{ = {\ttfamily False}, }\item[{}]{disable\+\_\+clicks}{ = {\ttfamily False}}\end{DoxyParamCaption})}
 
+
+\begin{DoxyParams}{Parameters}
+{\em disable\+\_\+render} & Disables pygame if true \\
+\hline
+{\em disable\+\_\+clicks} & Disables user input if true \\
+\hline
+\end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-\doxylink{classsolitaire_1_1_solitaire}{Solitaire} object 
+\doxylink{classsolitaire_1_1_solitaire}{Solitaire} game object 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00024}{24}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00028}{28}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 
 
 \label{doc-func-members}
 \Hypertarget{classsolitaire_1_1_solitaire_doc-func-members}
 \doxysubsection{Member Function Documentation}
-\Hypertarget{classsolitaire_1_1_solitaire_a5b863de6d73352273c54a20e15998eb4}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_can\_card\_move@{\_\_can\_card\_move}}
-\index{\_\_can\_card\_move@{\_\_can\_card\_move}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_can\_card\_move()}{\_\_can\_card\_move()}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a5b863de6d73352273c54a20e15998eb4} 
-solitaire.\+Solitaire.\+\_\+\+\_\+can\+\_\+card\+\_\+move (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Checks if the selected card can be moved to designated location. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em clicked\+\_\+entity} & Destination entity where the card will be moved \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-True if the card can be moved 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00408}{408}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
 \Hypertarget{classsolitaire_1_1_solitaire_a90eb89eaa2abbf95a4d5ce8a68ad1288}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_clear\_selected\_cards@{\_\_clear\_selected\_cards}}
 \index{\_\_clear\_selected\_cards@{\_\_clear\_selected\_cards}!solitaire.Solitaire@{solitaire.Solitaire}}
 \doxysubsubsection{\texorpdfstring{\_\_clear\_selected\_cards()}{\_\_clear\_selected\_cards()}}
@@ -178,7 +169,7 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00355}{355}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00364}{364}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a8a2bbba07e8327a57472a47868f5723a}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_click\_handler@{\_\_click\_handler}}
 \index{\_\_click\_handler@{\_\_click\_handler}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -196,11 +187,11 @@ Handler for the left click event.
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-True if a move was made 
+None 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00624}{624}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00686}{686}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_ac78614f68d6a7d9020d2ebca9362c6cd}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_draw\_game@{\_\_draw\_game}}
 \index{\_\_draw\_game@{\_\_draw\_game}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -217,7 +208,7 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00276}{276}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00285}{285}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a38f04aa773181a81283a7609afb62833}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_draw\_gui@{\_\_draw\_gui}}
 \index{\_\_draw\_gui@{\_\_draw\_gui}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -234,7 +225,7 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00305}{305}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00314}{314}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a45c43ccb8a706b113edc625b476642cf}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_get\_card\_positions@{\_\_get\_card\_positions}}
 \index{\_\_get\_card\_positions@{\_\_get\_card\_positions}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -251,7 +242,7 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00246}{246}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00255}{255}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a7a9988744ef53b658a2f3ab9bd8b2e57}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_get\_clicked@{\_\_get\_clicked}}
 \index{\_\_get\_clicked@{\_\_get\_clicked}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -273,7 +264,7 @@ Array of data for the clicked card or pile
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00575}{575}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00637}{637}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a7fd64dfcd8fe54010a07e7d70501730f}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_get\_game\_win@{\_\_get\_game\_win}}
 \index{\_\_get\_game\_win@{\_\_get\_game\_win}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -290,75 +281,7 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00732}{732}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
-\Hypertarget{classsolitaire_1_1_solitaire_ad99f005cebb04fb72d0288bab4b8538f}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_get\_score@{\_\_get\_score}}
-\index{\_\_get\_score@{\_\_get\_score}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_get\_score()}{\_\_get\_score()}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_ad99f005cebb04fb72d0288bab4b8538f} 
-solitaire.\+Solitaire.\+\_\+\+\_\+get\+\_\+score (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Gets the score for the game based on the last move. 
-
-\begin{DoxyReturn}{Returns}
-None 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00703}{703}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
-\Hypertarget{classsolitaire_1_1_solitaire_a90da70b00b5a1f5455b5a85ceaf32227}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_increment\_stock@{\_\_increment\_stock}}
-\index{\_\_increment\_stock@{\_\_increment\_stock}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_increment\_stock()}{\_\_increment\_stock()}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a90da70b00b5a1f5455b5a85ceaf32227} 
-solitaire.\+Solitaire.\+\_\+\+\_\+increment\+\_\+stock (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Increments the stock pile. 
-
-\begin{DoxyReturn}{Returns}
-None 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00391}{391}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
-\Hypertarget{classsolitaire_1_1_solitaire_a5145d6676be8869c5d3cf2c9bbceb533}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_move\_cards@{\_\_move\_cards}}
-\index{\_\_move\_cards@{\_\_move\_cards}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_move\_cards()}{\_\_move\_cards()}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a5145d6676be8869c5d3cf2c9bbceb533} 
-solitaire.\+Solitaire.\+\_\+\+\_\+move\+\_\+cards (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Moves card(s) from one place to another. 
-
-\begin{DoxyReturn}{Returns}
-None 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00479}{479}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
-\Hypertarget{classsolitaire_1_1_solitaire_a906c5eb20f5ff1d2c3ff3fda545404d3}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_reset\_game@{\_\_reset\_game}}
-\index{\_\_reset\_game@{\_\_reset\_game}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_reset\_game()}{\_\_reset\_game()}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a906c5eb20f5ff1d2c3ff3fda545404d3} 
-solitaire.\+Solitaire.\+\_\+\+\_\+reset\+\_\+game (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Shuffles the cards and resets the game. 
-
-\begin{DoxyReturn}{Returns}
-None 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00206}{206}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00770}{770}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a655af946b5c7c09216d69476bfd5932e}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_select\_cards@{\_\_select\_cards}}
 \index{\_\_select\_cards@{\_\_select\_cards}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -375,7 +298,109 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00363}{363}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00372}{372}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a16d183260cda2d6436f63626b8b10c53}\index{solitaire.Solitaire@{solitaire.Solitaire}!can\_card\_move@{can\_card\_move}}
+\index{can\_card\_move@{can\_card\_move}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{can\_card\_move()}{can\_card\_move()}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a16d183260cda2d6436f63626b8b10c53} 
+solitaire.\+Solitaire.\+can\+\_\+card\+\_\+move (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+Checks if the selected card can be moved to designated location. 
+
+\begin{DoxyReturn}{Returns}
+True if the card can be moved 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00417}{417}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a63648e2f86bb48d228f643a483ba3a66}\index{solitaire.Solitaire@{solitaire.Solitaire}!draw\_game@{draw\_game}}
+\index{draw\_game@{draw\_game}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{draw\_game()}{draw\_game()}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a63648e2f86bb48d228f643a483ba3a66} 
+solitaire.\+Solitaire.\+draw\+\_\+game (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+Draws the entire game (must be in a loop). 
+
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00818}{818}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a49c4fd28049283f38e9f8f628971a3e4}\index{solitaire.Solitaire@{solitaire.Solitaire}!get\_move\_score@{get\_move\_score}}
+\index{get\_move\_score@{get\_move\_score}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{get\_move\_score()}{get\_move\_score()}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a49c4fd28049283f38e9f8f628971a3e4} 
+solitaire.\+Solitaire.\+get\+\_\+move\+\_\+score (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+Gets the score increment for the game based on the last move. 
+
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00746}{746}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a7b152383d619f0bd27408f3062dffe51}\index{solitaire.Solitaire@{solitaire.Solitaire}!increment\_stock@{increment\_stock}}
+\index{increment\_stock@{increment\_stock}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{increment\_stock()}{increment\_stock()}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a7b152383d619f0bd27408f3062dffe51} 
+solitaire.\+Solitaire.\+increment\+\_\+stock (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+Increments the stock pile. 
+
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00400}{400}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_aec1f55d60a14baa076a091adaa1f6f6a}\index{solitaire.Solitaire@{solitaire.Solitaire}!move\_cards@{move\_cards}}
+\index{move\_cards@{move\_cards}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{move\_cards()}{move\_cards()}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_aec1f55d60a14baa076a091adaa1f6f6a} 
+solitaire.\+Solitaire.\+move\+\_\+cards (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+Moves card(s) from one place to another. 
+
+\begin{DoxyReturn}{Returns}
+True if the card can be moved 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00538}{538}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a8b0244efbabf0a7991734c987a48e8c0}\index{solitaire.Solitaire@{solitaire.Solitaire}!reset\_game@{reset\_game}}
+\index{reset\_game@{reset\_game}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{reset\_game()}{reset\_game()}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a8b0244efbabf0a7991734c987a48e8c0} 
+solitaire.\+Solitaire.\+reset\+\_\+game (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+Shuffles the cards and resets the game. 
+
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00215}{215}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a63722373be9454391ea04a06b6897d85}\index{solitaire.Solitaire@{solitaire.Solitaire}!run\_game@{run\_game}}
 \index{run\_game@{run\_game}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -385,34 +410,20 @@ solitaire.\+Solitaire.\+run\+\_\+game (\begin{DoxyParamCaption}\item[{}]{self}{}
 
 
 
-Runs the game (must be in a continuous loop). 
+Runs the game logic (must be in a loop). 
 
 \begin{DoxyReturn}{Returns}
 None 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00744}{744}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00782}{782}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 
 
 \label{doc-variable-members}
 \Hypertarget{classsolitaire_1_1_solitaire_doc-variable-members}
 \doxysubsection{Member Data Documentation}
-\Hypertarget{classsolitaire_1_1_solitaire_a5dc419bef210d3e503f6b29e1c38460a}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_card\_flipped@{\_\_card\_flipped}}
-\index{\_\_card\_flipped@{\_\_card\_flipped}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_card\_flipped}{\_\_card\_flipped}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a5dc419bef210d3e503f6b29e1c38460a} 
-bool solitaire.\+Solitaire.\+\_\+\+\_\+card\+\_\+flipped\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Boolean for tracking if a card was flipped in the tableau. 
-
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00128}{128}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
 \Hypertarget{classsolitaire_1_1_solitaire_a431407ceaa29dacb5e6a77471922c767}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_card\_height@{\_\_card\_height}}
 \index{\_\_card\_height@{\_\_card\_height}!solitaire.Solitaire@{solitaire.Solitaire}}
 \doxysubsubsection{\texorpdfstring{\_\_card\_height}{\_\_card\_height}}
@@ -425,7 +436,7 @@ Card height in pixels.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00042}{42}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00049}{49}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_acf33551dcef3392fe35aba0529b441bf}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_card\_width@{\_\_card\_width}}
 \index{\_\_card\_width@{\_\_card\_width}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -439,7 +450,7 @@ Card width in pixels.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00039}{39}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00046}{46}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a4d2429bf1d3f57002c81da8376e8d263}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_clock@{\_\_clock}}
 \index{\_\_clock@{\_\_clock}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -453,7 +464,7 @@ Clock object for pygame.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00075}{75}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00083}{83}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a85d8ca806eefe0803b42ac43db8645cb}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_found\_rects@{\_\_found\_rects}}
 \index{\_\_found\_rects@{\_\_found\_rects}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -467,7 +478,7 @@ Array of foundation rectangle objects.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00163}{163}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00172}{172}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a253075fbc381e6c358bf7a5607db88ee}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_is\_selected@{\_\_is\_selected}}
 \index{\_\_is\_selected@{\_\_is\_selected}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -481,7 +492,7 @@ Boolean determining if a card is selected.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00086}{86}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00095}{95}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a1255740422df0839d2e2ba76584e5b7f}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_moves@{\_\_moves}}
 \index{\_\_moves@{\_\_moves}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -495,7 +506,7 @@ Moves tracking variable.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00179}{179}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00188}{188}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a2c67955d9450fe38c5ebf87a1fbbdc68}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_pile\_color@{\_\_pile\_color}}
 \index{\_\_pile\_color@{\_\_pile\_color}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -509,7 +520,7 @@ Card pile background color.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00032}{32}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00039}{39}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a3b9dc16249f9327460d5a8eaae9da8f5}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_pile\_offset@{\_\_pile\_offset}}
 \index{\_\_pile\_offset@{\_\_pile\_offset}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -523,7 +534,7 @@ Offset of the card piles from the cards.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00035}{35}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00042}{42}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_ad771a40a145854a470e438d39f668ad6}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_reset\_rect@{\_\_reset\_rect}}
 \index{\_\_reset\_rect@{\_\_reset\_rect}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -537,21 +548,7 @@ Rectangle for the reset button.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00194}{194}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
-
-\Hypertarget{classsolitaire_1_1_solitaire_a891a62b620e195205e26e469e4027e9c}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_score@{\_\_score}}
-\index{\_\_score@{\_\_score}!solitaire.Solitaire@{solitaire.Solitaire}}
-\doxysubsubsection{\texorpdfstring{\_\_score}{\_\_score}}
-{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a891a62b620e195205e26e469e4027e9c} 
-int solitaire.\+Solitaire.\+\_\+\+\_\+score\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Score tracking variable. 
-
-
-
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00185}{185}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00203}{203}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_aace8561e2727eb2526443d75bd8557f6}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_screen@{\_\_screen}}
 \index{\_\_screen@{\_\_screen}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -565,7 +562,7 @@ Game screen object.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00081}{81}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00090}{90}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a99274fd924088f8d0d901c83d36881c8}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_screen\_color@{\_\_screen\_color}}
 \index{\_\_screen\_color@{\_\_screen\_color}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -579,7 +576,7 @@ Screen background color.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00029}{29}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00036}{36}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_aa7711cb1b1acf12a8a33e765c092cc7e}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_screen\_height@{\_\_screen\_height}}
 \index{\_\_screen\_height@{\_\_screen\_height}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -593,7 +590,7 @@ Game screen height.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00072}{72}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00079}{79}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a26499c697955268f40984a115e69829b}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_screen\_width@{\_\_screen\_width}}
 \index{\_\_screen\_width@{\_\_screen\_width}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -607,7 +604,7 @@ Game screen width.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00069}{69}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00076}{76}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_ac4e55aaa1d7adcb6c5f3198e5ed44f01}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_selected\_entity@{\_\_selected\_entity}}
 \index{\_\_selected\_entity@{\_\_selected\_entity}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -617,7 +614,7 @@ list solitaire.\+Solitaire.\+\_\+\+\_\+selected\+\_\+entity = \mbox{[}\textquote
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00359}{359}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00368}{368}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a470acd10151889354e280f89f5ba71dc}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_stock\_rects@{\_\_stock\_rects}}
 \index{\_\_stock\_rects@{\_\_stock\_rects}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -631,7 +628,7 @@ Array of stock rectangle objects.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00138}{138}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00147}{147}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_ad0414bef0cceea137aeed2a663840a51}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_tableau\_positions@{\_\_tableau\_positions}}
 \index{\_\_tableau\_positions@{\_\_tableau\_positions}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -645,7 +642,7 @@ Array of tableau card positions.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00103}{103}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00112}{112}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a77198c2e31dc43b637a7a134c63e6a70}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_tableau\_rects@{\_\_tableau\_rects}}
 \index{\_\_tableau\_rects@{\_\_tableau\_rects}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -659,7 +656,7 @@ Array of tableau start rectangle objects.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00100}{100}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00109}{109}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a84753124f7cc3a340a3094abce1f0800}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_time@{\_\_time}}
 \index{\_\_time@{\_\_time}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -673,7 +670,7 @@ Time tracking variable.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00188}{188}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00197}{197}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a173546a58b7abd4d7804921ab70e1caa}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_time\_deduct@{\_\_time\_deduct}}
 \index{\_\_time\_deduct@{\_\_time\_deduct}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -687,7 +684,7 @@ Boolean that tracks if a time-\/based score reduction occurred.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00191}{191}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00200}{200}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a7eb3e8fb5b0107717201fa9132529d33}\index{solitaire.Solitaire@{solitaire.Solitaire}!\_\_window\_margin@{\_\_window\_margin}}
 \index{\_\_window\_margin@{\_\_window\_margin}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -701,7 +698,21 @@ Margin between the window and the game area.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00065}{65}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00072}{72}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_ae535279e3b0fb276d3ab2f0db0d08bac}\index{solitaire.Solitaire@{solitaire.Solitaire}!card\_flipped@{card\_flipped}}
+\index{card\_flipped@{card\_flipped}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{card\_flipped}{card\_flipped}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_ae535279e3b0fb276d3ab2f0db0d08bac} 
+bool solitaire.\+Solitaire.\+card\+\_\+flipped}
+
+
+
+Boolean for tracking if a card was flipped in the tableau. 
+
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00137}{137}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_ae70035c178f2e6fb8b864ae274fa9ae3}\index{solitaire.Solitaire@{solitaire.Solitaire}!cards@{cards}}
 \index{cards@{cards}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -715,7 +726,7 @@ Array of card objects.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00045}{45}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00052}{52}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a23256345f07709a75f55b5b77b34aa10}\index{solitaire.Solitaire@{solitaire.Solitaire}!dest\_entity@{dest\_entity}}
 \index{dest\_entity@{dest\_entity}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -729,7 +740,31 @@ Destination entity struct.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00093}{93}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00102}{102}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_acea426003afd5b524c3da242a59b210e}\index{solitaire.Solitaire@{solitaire.Solitaire}!disable\_clicks@{disable\_clicks}}
+\index{disable\_clicks@{disable\_clicks}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{disable\_clicks}{disable\_clicks}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_acea426003afd5b524c3da242a59b210e} 
+solitaire.\+Solitaire.\+disable\+\_\+clicks = disable\+\_\+clicks}
+
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00030}{30}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a95a2616ae8cb7a15838056f9fc7ce6ee}\index{solitaire.Solitaire@{solitaire.Solitaire}!disable\_render@{disable\_render}}
+\index{disable\_render@{disable\_render}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{disable\_render}{disable\_render}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a95a2616ae8cb7a15838056f9fc7ce6ee} 
+solitaire.\+Solitaire.\+disable\+\_\+render = disable\+\_\+render}
+
+
+
+Clock object for pygame. 
+
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00029}{29}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_ab9a3347a773973f19f2f7c01239a812e}\index{solitaire.Solitaire@{solitaire.Solitaire}!found\_idxs@{found\_idxs}}
 \index{found\_idxs@{found\_idxs}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -743,7 +778,7 @@ Array of foundation card indices.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00154}{154}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00163}{163}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a2943b8a79afa18d8f25026a7be7ffc78}\index{solitaire.Solitaire@{solitaire.Solitaire}!move\_made@{move\_made}}
 \index{move\_made@{move\_made}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -757,7 +792,7 @@ Boolean that tracks if a move was made.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00182}{182}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00191}{191}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_adb7f166354d1de9cfd9ac20e8461f622}\index{solitaire.Solitaire@{solitaire.Solitaire}!quit@{quit}}
 \index{quit@{quit}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -771,7 +806,21 @@ The game has been quit if true.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00078}{78}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00086}{86}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+
+\Hypertarget{classsolitaire_1_1_solitaire_a3686d5df266f720becfffcf7140547fe}\index{solitaire.Solitaire@{solitaire.Solitaire}!score@{score}}
+\index{score@{score}!solitaire.Solitaire@{solitaire.Solitaire}}
+\doxysubsubsection{\texorpdfstring{score}{score}}
+{\footnotesize\ttfamily \label{classsolitaire_1_1_solitaire_a3686d5df266f720becfffcf7140547fe} 
+int solitaire.\+Solitaire.\+score}
+
+
+
+Score tracking variable. 
+
+
+
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00194}{194}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a5302210cd4f3a4ffe5012617b2d2a8cb}\index{solitaire.Solitaire@{solitaire.Solitaire}!src\_entity@{src\_entity}}
 \index{src\_entity@{src\_entity}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -785,7 +834,7 @@ Source entity struct.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00090}{90}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00099}{99}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a34dae9c96768b7645807c7e0f9c693d8}\index{solitaire.Solitaire@{solitaire.Solitaire}!stock@{stock}}
 \index{stock@{stock}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -799,7 +848,7 @@ Array of card indices in the stock.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00132}{132}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00141}{141}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_aaa74ca9d7c965c640f61aceb7874adc8}\index{solitaire.Solitaire@{solitaire.Solitaire}!stock\_idx@{stock\_idx}}
 \index{stock\_idx@{stock\_idx}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -813,7 +862,7 @@ Current stock index.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00135}{135}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00144}{144}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a175d1cc441a3a1e92565ec85f40c9096}\index{solitaire.Solitaire@{solitaire.Solitaire}!tableau@{tableau}}
 \index{tableau@{tableau}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -827,7 +876,7 @@ Array of card indexes in the tableau.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00097}{97}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00106}{106}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 \Hypertarget{classsolitaire_1_1_solitaire_a210dd14bb399534960bada41a94e8bba}\index{solitaire.Solitaire@{solitaire.Solitaire}!win@{win}}
 \index{win@{win}!solitaire.Solitaire@{solitaire.Solitaire}}
@@ -841,7 +890,7 @@ Game win status.
 
 
 
-Definition at line \mbox{\hyperlink{solitaire_8py_source_l00200}{200}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
+Definition at line \mbox{\hyperlink{solitaire_8py_source_l00209}{209}} of file \mbox{\hyperlink{solitaire_8py_source}{solitaire.\+py}}.
 
 
 

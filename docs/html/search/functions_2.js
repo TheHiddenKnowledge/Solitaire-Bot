@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['format_5fmove_0',['format_move',['../classsolitairesolver_1_1_solitaire_solver.html#a3cf9d36c82c8c4f47396c121e2a2fbde',1,'solitairesolver::SolitaireSolver']]],
-  ['forward_1',['forward',['../classsolitairesolver_1_1_solitaire_net.html#abe37067dc6f688e206c063d62705c24a',1,'solitairesolver::SolitaireNet']]]
+  ['draw_5fcard_0',['draw_card',['../classsolitaire_1_1_playing_card.html#af885699677bc2bd9f36bd86a20e254ab',1,'solitaire::PlayingCard']]],
+  ['draw_5fgame_1',['draw_game',['../classsolitaire_1_1_solitaire.html#a63648e2f86bb48d228f643a483ba3a66',1,'solitaire::Solitaire']]]
 ];

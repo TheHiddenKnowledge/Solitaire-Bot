@@ -97,50 +97,70 @@ $(function(){initNavTree('classsolitairesolver_1_1_solitaire_solver.html','','cl
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ae12eda5187d4d16f6950fdc8d0cc6a20" id="r_ae12eda5187d4d16f6950fdc8d0cc6a20"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae12eda5187d4d16f6950fdc8d0cc6a20">__init__</a> (self, game)</td></tr>
-<tr class="memitem:a0384f68d000580d57b32ea092afd1760" id="r_a0384f68d000580d57b32ea092afd1760"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0384f68d000580d57b32ea092afd1760">gather_training</a> (self)</td></tr>
-<tr class="memdesc:a0384f68d000580d57b32ea092afd1760"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a game loop used to gather training data.  <br /></td></tr>
-<tr class="memitem:a168e65d8715422f2fb8c543e5e4e2320" id="r_a168e65d8715422f2fb8c543e5e4e2320"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a168e65d8715422f2fb8c543e5e4e2320">train_net</a> (self, max_epoch)</td></tr>
-<tr class="memdesc:a168e65d8715422f2fb8c543e5e4e2320"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trains the neural net for a given amount of epochs.  <br /></td></tr>
-<tr class="memitem:a9c6491818bad7c6052d5539123f8f8e1" id="r_a9c6491818bad7c6052d5539123f8f8e1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c6491818bad7c6052d5539123f8f8e1">test_net</a> (self)</td></tr>
-<tr class="memitem:ae0c9f3559a9149f1dc03b8ba5f921dc5" id="r_ae0c9f3559a9149f1dc03b8ba5f921dc5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0c9f3559a9149f1dc03b8ba5f921dc5">play_game</a> (self)</td></tr>
-<tr class="memdesc:ae0c9f3559a9149f1dc03b8ba5f921dc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays solitaire using the trained nural net.  <br /></td></tr>
-<tr class="memitem:a3cf9d36c82c8c4f47396c121e2a2fbde" id="r_a3cf9d36c82c8c4f47396c121e2a2fbde"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cf9d36c82c8c4f47396c121e2a2fbde">format_move</a> (self, move)</td></tr>
-<tr class="memdesc:a3cf9d36c82c8c4f47396c121e2a2fbde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats the move array for display.  <br /></td></tr>
+<tr class="memitem:ab8ce385c398d2f4226d3aaab2d05286b" id="r_ab8ce385c398d2f4226d3aaab2d05286b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8ce385c398d2f4226d3aaab2d05286b">__init__</a> (self, game, params, metric_mode=False, save_results=True)</td></tr>
+<tr class="memitem:a80c091be2694b18946ec9fab769b56d0" id="r_a80c091be2694b18946ec9fab769b56d0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80c091be2694b18946ec9fab769b56d0">train_dqn</a> (self, max_episodes, explore_cutoff)</td></tr>
+<tr class="memdesc:a80c091be2694b18946ec9fab769b56d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trains the neural net using reinforcement learning.  <br /></td></tr>
+<tr class="memitem:ad7600b47115646ecb5e623fd58ff1e62" id="r_ad7600b47115646ecb5e623fd58ff1e62"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7600b47115646ecb5e623fd58ff1e62">run_solver</a> (self, games_limit, moves_limit)</td></tr>
+<tr class="memdesc:ad7600b47115646ecb5e623fd58ff1e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trains the neural net using reinforcement learning.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:aee6607c7466bd7d708fe567a0a36d79e" id="r_aee6607c7466bd7d708fe567a0a36d79e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee6607c7466bd7d708fe567a0a36d79e">__get_input</a> (self)</td></tr>
-<tr class="memdesc:aee6607c7466bd7d708fe567a0a36d79e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the neural net input from the current game state.  <br /></td></tr>
-<tr class="memitem:aa288a06d598719bf1fc99e32ec686f44" id="r_aa288a06d598719bf1fc99e32ec686f44"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa288a06d598719bf1fc99e32ec686f44">__get_output</a> (self)</td></tr>
-<tr class="memdesc:aa288a06d598719bf1fc99e32ec686f44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the neural net output from the current game state.  <br /></td></tr>
-<tr class="memitem:ab61666ed086dfa3eed8876196f8f92e6" id="r_ab61666ed086dfa3eed8876196f8f92e6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab61666ed086dfa3eed8876196f8f92e6">__load_training</a> (self)</td></tr>
-<tr class="memdesc:ab61666ed086dfa3eed8876196f8f92e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the training data from file.  <br /></td></tr>
-<tr class="memitem:a498726da4bb8e535043c1abe180a29d8" id="r_a498726da4bb8e535043c1abe180a29d8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a498726da4bb8e535043c1abe180a29d8">__save_training</a> (self)</td></tr>
-<tr class="memdesc:a498726da4bb8e535043c1abe180a29d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the training data to file.  <br /></td></tr>
-<tr class="memitem:a6197d59ca4cc919d94a91b250bdba1a3" id="r_a6197d59ca4cc919d94a91b250bdba1a3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6197d59ca4cc919d94a91b250bdba1a3">__load_net</a> (self)</td></tr>
-<tr class="memdesc:a6197d59ca4cc919d94a91b250bdba1a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the neural net from file.  <br /></td></tr>
-<tr class="memitem:ad0f97011baf8bbf629030255a4d1b416" id="r_ad0f97011baf8bbf629030255a4d1b416"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0f97011baf8bbf629030255a4d1b416">__save_net</a> (self)</td></tr>
-<tr class="memdesc:ad0f97011baf8bbf629030255a4d1b416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the neural net to file.  <br /></td></tr>
+<tr class="memitem:aa9bc4dfe577385bf95152f53aeebb890" id="r_aa9bc4dfe577385bf95152f53aeebb890"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9bc4dfe577385bf95152f53aeebb890">__save_nets</a> (self)</td></tr>
+<tr class="memdesc:aa9bc4dfe577385bf95152f53aeebb890"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the neural net to file.  <br /></td></tr>
+<tr class="memitem:a801010d5293216e43ed8cea22a83cb9c" id="r_a801010d5293216e43ed8cea22a83cb9c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a801010d5293216e43ed8cea22a83cb9c">__load_nets</a> (self)</td></tr>
+<tr class="memdesc:a801010d5293216e43ed8cea22a83cb9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the neural net from file.  <br /></td></tr>
+<tr class="memitem:ab1e0a6da7f009926a7d57b70ac204a27" id="r_ab1e0a6da7f009926a7d57b70ac204a27"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1e0a6da7f009926a7d57b70ac204a27">__get_state</a> (self)</td></tr>
+<tr class="memdesc:ab1e0a6da7f009926a7d57b70ac204a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the current game state.  <br /></td></tr>
+<tr class="memitem:a31cf4c28dc5887c3849984656656618a" id="r_a31cf4c28dc5887c3849984656656618a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31cf4c28dc5887c3849984656656618a">__get_valid_actions</a> (self)</td></tr>
+<tr class="memdesc:a31cf4c28dc5887c3849984656656618a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduces the action space to only the allowable actions.  <br /></td></tr>
+<tr class="memitem:ada9cac0589437f84faceca4d3490d614" id="r_ada9cac0589437f84faceca4d3490d614"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada9cac0589437f84faceca4d3490d614">__get_action</a> (self, state, epsilon)</td></tr>
+<tr class="memdesc:ada9cac0589437f84faceca4d3490d614"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the action to be taken based on the game state.  <br /></td></tr>
+<tr class="memitem:a189e4a4cb87a6737270a7659362278b5" id="r_a189e4a4cb87a6737270a7659362278b5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a189e4a4cb87a6737270a7659362278b5">__format_net_action</a> (self, action)</td></tr>
+<tr class="memdesc:a189e4a4cb87a6737270a7659362278b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats the neural net output to be used in the game engine.  <br /></td></tr>
+<tr class="memitem:ab49a1d325f0bed781ef646d596908b60" id="r_ab49a1d325f0bed781ef646d596908b60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab49a1d325f0bed781ef646d596908b60">__get_reward</a> (self)</td></tr>
+<tr class="memdesc:ab49a1d325f0bed781ef646d596908b60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the reward used to train the neural nets.  <br /></td></tr>
+<tr class="memitem:a8266565f1dc3e53f6f1984504cacc319" id="r_a8266565f1dc3e53f6f1984504cacc319"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8266565f1dc3e53f6f1984504cacc319">__step_game</a> (self, action)</td></tr>
+<tr class="memdesc:a8266565f1dc3e53f6f1984504cacc319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the game using the selected action.  <br /></td></tr>
+<tr class="memitem:acdc767487131a77c93e96369771a0f0a" id="r_acdc767487131a77c93e96369771a0f0a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdc767487131a77c93e96369771a0f0a">__q_learn</a> (self)</td></tr>
+<tr class="memdesc:acdc767487131a77c93e96369771a0f0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs the Q learning algorithm.  <br /></td></tr>
+<tr class="memitem:a5d215f54b9c8eb4a85af6174045b085e" id="r_a5d215f54b9c8eb4a85af6174045b085e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d215f54b9c8eb4a85af6174045b085e">__soft_update</a> (self)</td></tr>
+<tr class="memdesc:a5d215f54b9c8eb4a85af6174045b085e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a soft update on the target neural nets.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a8d3cd3796193b5a674ff12bde80ddc20" id="r_a8d3cd3796193b5a674ff12bde80ddc20"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d3cd3796193b5a674ff12bde80ddc20">__game</a></td></tr>
 <tr class="memdesc:a8d3cd3796193b5a674ff12bde80ddc20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game instance object.  <br /></td></tr>
-<tr class="memitem:a861e3bd3360011d9ca5d04b2b18a87ef" id="r_a861e3bd3360011d9ca5d04b2b18a87ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a861e3bd3360011d9ca5d04b2b18a87ef">__net</a></td></tr>
-<tr class="memdesc:a861e3bd3360011d9ca5d04b2b18a87ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Neural net module.  <br /></td></tr>
-<tr class="memitem:a72834e76a0156ee0f5bf36c150c96e6a" id="r_a72834e76a0156ee0f5bf36c150c96e6a"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72834e76a0156ee0f5bf36c150c96e6a">__input_data</a></td></tr>
-<tr class="memdesc:a72834e76a0156ee0f5bf36c150c96e6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Input data array.  <br /></td></tr>
-<tr class="memitem:a108ca28176a6ee2428bede28162c6823" id="r_a108ca28176a6ee2428bede28162c6823"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a108ca28176a6ee2428bede28162c6823">__output_data</a></td></tr>
-<tr class="memdesc:a108ca28176a6ee2428bede28162c6823"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output data array.  <br /></td></tr>
+<tr class="memitem:af5e06d44208817a436670734acbd027d" id="r_af5e06d44208817a436670734acbd027d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5e06d44208817a436670734acbd027d">__params</a></td></tr>
+<tr class="memdesc:af5e06d44208817a436670734acbd027d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solver parameters object.  <br /></td></tr>
+<tr class="memitem:ae776ef309cf5aa0d13f31582fa5394ab" id="r_ae776ef309cf5aa0d13f31582fa5394ab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae776ef309cf5aa0d13f31582fa5394ab">__metric_mode</a></td></tr>
+<tr class="memdesc:ae776ef309cf5aa0d13f31582fa5394ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks and saves training performance data if true.  <br /></td></tr>
+<tr class="memitem:ae26ffa7693b8bf896be01ab7e4d83ac4" id="r_ae26ffa7693b8bf896be01ab7e4d83ac4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae26ffa7693b8bf896be01ab7e4d83ac4">__save_results</a></td></tr>
+<tr class="memdesc:ae26ffa7693b8bf896be01ab7e4d83ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the trained neural net if true.  <br /></td></tr>
+<tr class="memitem:a4a909b4365847ca3d569997987028a2d" id="r_a4a909b4365847ca3d569997987028a2d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a909b4365847ca3d569997987028a2d">__memory</a></td></tr>
+<tr class="memdesc:a4a909b4365847ca3d569997987028a2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Memory for storing game data used during training.  <br /></td></tr>
+<tr class="memitem:ab053a77523714f5f434c64671260aed4" id="r_ab053a77523714f5f434c64671260aed4"><td class="memItemLeft" align="right" valign="top">tuple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab053a77523714f5f434c64671260aed4">__input_size</a></td></tr>
+<tr class="memdesc:ab053a77523714f5f434c64671260aed4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Input size of each neural nets.  <br /></td></tr>
+<tr class="memitem:a46b2e0b800988feca7aff14ca2fe8f1c" id="r_a46b2e0b800988feca7aff14ca2fe8f1c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46b2e0b800988feca7aff14ca2fe8f1c">__output_size</a></td></tr>
+<tr class="memdesc:a46b2e0b800988feca7aff14ca2fe8f1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output size of combined neural nets.  <br /></td></tr>
+<tr class="memitem:ae441abe8d76685f40635e99d0c38c431" id="r_ae441abe8d76685f40635e99d0c38c431"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae441abe8d76685f40635e99d0c38c431">__device</a></td></tr>
+<tr class="memdesc:ae441abe8d76685f40635e99d0c38c431"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device used by neural nets.  <br /></td></tr>
+<tr class="memitem:a4f74355802738027f12059eb4b0a36fc" id="r_a4f74355802738027f12059eb4b0a36fc"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f74355802738027f12059eb4b0a36fc">__policy_nets</a></td></tr>
+<tr class="memdesc:a4f74355802738027f12059eb4b0a36fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Policy neural nets.  <br /></td></tr>
+<tr class="memitem:a33495e3932c632e8fe9f3afb49105dbf" id="r_a33495e3932c632e8fe9f3afb49105dbf"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33495e3932c632e8fe9f3afb49105dbf">__target_nets</a></td></tr>
+<tr class="memdesc:a33495e3932c632e8fe9f3afb49105dbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target neural nets (used for Q-learning stability).  <br /></td></tr>
+<tr class="memitem:a945689b6f9ed664a163bcb61adc87107" id="r_a945689b6f9ed664a163bcb61adc87107"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a945689b6f9ed664a163bcb61adc87107">__optimizers</a></td></tr>
+<tr class="memdesc:a945689b6f9ed664a163bcb61adc87107"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optimizers used to train neural nets.  <br /></td></tr>
+<tr class="memitem:ab3e1a72336a44e316f52689ca2168234" id="r_ab3e1a72336a44e316f52689ca2168234"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3e1a72336a44e316f52689ca2168234">__loss</a></td></tr>
+<tr class="memdesc:ab3e1a72336a44e316f52689ca2168234"><td class="mdescLeft">&#160;</td><td class="mdescRight">Object used to calculate loss for gradient descent.  <br /></td></tr>
+<tr class="memitem:a6ff9a31898c530716379f17cdff519a1" id="r_a6ff9a31898c530716379f17cdff519a1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ff9a31898c530716379f17cdff519a1">__scaler</a> = torch.amp.GradScaler(&quot;cuda&quot;)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Contains functions for training and running the neural net. </p>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00045">45</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00087">87</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="ae12eda5187d4d16f6950fdc8d0cc6a20" name="ae12eda5187d4d16f6950fdc8d0cc6a20"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae12eda5187d4d16f6950fdc8d0cc6a20">&#9670;&#160;</a></span>__init__()</h2>
+<a id="ab8ce385c398d2f4226d3aaab2d05286b" name="ab8ce385c398d2f4226d3aaab2d05286b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8ce385c398d2f4226d3aaab2d05286b">&#9670;&#160;</a></span>__init__()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -153,25 +173,83 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>game</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>game</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>metric_mode</em></span><span class="paramdefsep"> = </span><span class="paramdefval">False</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>save_results</em></span><span class="paramdefsep"> = </span><span class="paramdefval">True</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">game</td><td>Game instance object </td></tr>
+    <tr><td class="paramname">params</td><td>Solver parameters object </td></tr>
+    <tr><td class="paramname">metric_mode</td><td>Tracks and saves training performance data if true </td></tr>
+    <tr><td class="paramname">save_results</td><td>Saves the trained neural net if true </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Solitaire solver object </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00093">93</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a189e4a4cb87a6737270a7659362278b5" name="a189e4a4cb87a6737270a7659362278b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a189e4a4cb87a6737270a7659362278b5">&#9670;&#160;</a></span>__format_net_action()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__format_net_action </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>action</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Formats the neural net output to be used in the game engine. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">action</td><td>Current action that was selected </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00048">48</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00349">349</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aee6607c7466bd7d708fe567a0a36d79e" name="aee6607c7466bd7d708fe567a0a36d79e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee6607c7466bd7d708fe567a0a36d79e">&#9670;&#160;</a></span>__get_input()</h2>
+<a id="ada9cac0589437f84faceca4d3490d614" name="ada9cac0589437f84faceca4d3490d614"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada9cac0589437f84faceca4d3490d614">&#9670;&#160;</a></span>__get_action()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -180,7 +258,53 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__get_input </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__get_action </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>epsilon</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the action to be taken based on the game state. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Current game state </td></tr>
+    <tr><td class="paramname">epsilon</td><td>Current epsilon value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Tuple of action and boolean where true the model was used </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00333">333</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="ab49a1d325f0bed781ef646d596908b60" name="ab49a1d325f0bed781ef646d596908b60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab49a1d325f0bed781ef646d596908b60">&#9670;&#160;</a></span>__get_reward()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__get_reward </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -193,15 +317,15 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the neural net input from the current game state. </p>
-<dl class="section return"><dt>Returns</dt><dd>Input array </dd></dl>
+<p>Gets the reward used to train the neural nets. </p>
+<dl class="section return"><dt>Returns</dt><dd>Tuple of reward and boolean of action validity </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00070">70</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00390">390</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="aa288a06d598719bf1fc99e32ec686f44" name="aa288a06d598719bf1fc99e32ec686f44"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa288a06d598719bf1fc99e32ec686f44">&#9670;&#160;</a></span>__get_output()</h2>
+<a id="ab1e0a6da7f009926a7d57b70ac204a27" name="ab1e0a6da7f009926a7d57b70ac204a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1e0a6da7f009926a7d57b70ac204a27">&#9670;&#160;</a></span>__get_state()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -210,7 +334,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__get_output </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__get_state </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -223,15 +347,15 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the neural net output from the current game state. </p>
-<dl class="section return"><dt>Returns</dt><dd>Output array </dd></dl>
+<p>Gets the current game state. </p>
+<dl class="section return"><dt>Returns</dt><dd>Game state array </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00104">104</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00174">174</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="a6197d59ca4cc919d94a91b250bdba1a3" name="a6197d59ca4cc919d94a91b250bdba1a3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6197d59ca4cc919d94a91b250bdba1a3">&#9670;&#160;</a></span>__load_net()</h2>
+<a id="a31cf4c28dc5887c3849984656656618a" name="a31cf4c28dc5887c3849984656656618a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31cf4c28dc5887c3849984656656618a">&#9670;&#160;</a></span>__get_valid_actions()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -240,7 +364,37 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__load_net </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__get_valid_actions </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reduces the action space to only the allowable actions. </p>
+<dl class="section return"><dt>Returns</dt><dd>Valid action space </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00213">213</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a801010d5293216e43ed8cea22a83cb9c" name="a801010d5293216e43ed8cea22a83cb9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801010d5293216e43ed8cea22a83cb9c">&#9670;&#160;</a></span>__load_nets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__load_nets </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -260,8 +414,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ab61666ed086dfa3eed8876196f8f92e6" name="ab61666ed086dfa3eed8876196f8f92e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab61666ed086dfa3eed8876196f8f92e6">&#9670;&#160;</a></span>__load_training()</h2>
+<a id="acdc767487131a77c93e96369771a0f0a" name="acdc767487131a77c93e96369771a0f0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc767487131a77c93e96369771a0f0a">&#9670;&#160;</a></span>__q_learn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -270,7 +424,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__load_training </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__q_learn </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -283,15 +437,15 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Loads the training data from file. </p>
-<dl class="section return"><dt>Returns</dt><dd>True if the file exists </dd></dl>
+<p>Performs the Q learning algorithm. </p>
+<dl class="section return"><dt>Returns</dt><dd>Average loss value </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00133">133</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00512">512</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="ad0f97011baf8bbf629030255a4d1b416" name="ad0f97011baf8bbf629030255a4d1b416"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad0f97011baf8bbf629030255a4d1b416">&#9670;&#160;</a></span>__save_net()</h2>
+<a id="aa9bc4dfe577385bf95152f53aeebb890" name="aa9bc4dfe577385bf95152f53aeebb890"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9bc4dfe577385bf95152f53aeebb890">&#9670;&#160;</a></span>__save_nets()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -300,7 +454,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__save_net </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__save_nets </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -316,12 +470,12 @@ Private Attributes</h2></td></tr>
 <p>Saves the neural net to file. </p>
 <dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00170">170</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00154">154</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="a498726da4bb8e535043c1abe180a29d8" name="a498726da4bb8e535043c1abe180a29d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a498726da4bb8e535043c1abe180a29d8">&#9670;&#160;</a></span>__save_training()</h2>
+<a id="a5d215f54b9c8eb4a85af6174045b085e" name="a5d215f54b9c8eb4a85af6174045b085e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d215f54b9c8eb4a85af6174045b085e">&#9670;&#160;</a></span>__soft_update()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,7 +484,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__save_training </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__soft_update </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
           <td></td>
@@ -343,135 +497,158 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Saves the training data to file. </p>
+<p>Performs a soft update on the target neural nets. </p>
 <dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00143">143</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00547">547</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="a3cf9d36c82c8c4f47396c121e2a2fbde" name="a3cf9d36c82c8c4f47396c121e2a2fbde"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3cf9d36c82c8c4f47396c121e2a2fbde">&#9670;&#160;</a></span>format_move()</h2>
+<a id="a8266565f1dc3e53f6f1984504cacc319" name="a8266565f1dc3e53f6f1984504cacc319"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8266565f1dc3e53f6f1984504cacc319">&#9670;&#160;</a></span>__step_game()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.format_move </td>
+          <td class="memname">solitairesolver.SolitaireSolver.__step_game </td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>move</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>action</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Formats the move array for display. </p>
-<dl class="section return"><dt>Returns</dt><dd>Formatted array </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00253">253</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
-
-</div>
-</div>
-<a id="a0384f68d000580d57b32ea092afd1760" name="a0384f68d000580d57b32ea092afd1760"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0384f68d000580d57b32ea092afd1760">&#9670;&#160;</a></span>gather_training()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.gather_training </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Runs a game loop used to gather training data. </p>
-<dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00149">149</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
-
-</div>
-</div>
-<a id="ae0c9f3559a9149f1dc03b8ba5f921dc5" name="ae0c9f3559a9149f1dc03b8ba5f921dc5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0c9f3559a9149f1dc03b8ba5f921dc5">&#9670;&#160;</a></span>play_game()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.play_game </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Plays solitaire using the trained nural net. </p>
-<dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00240">240</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
-
-</div>
-</div>
-<a id="a9c6491818bad7c6052d5539123f8f8e1" name="a9c6491818bad7c6052d5539123f8f8e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c6491818bad7c6052d5539123f8f8e1">&#9670;&#160;</a></span>test_net()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.test_net </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00208">208</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
-
-</div>
-</div>
-<a id="a168e65d8715422f2fb8c543e5e4e2320" name="a168e65d8715422f2fb8c543e5e4e2320"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a168e65d8715422f2fb8c543e5e4e2320">&#9670;&#160;</a></span>train_net()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.train_net </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>max_epoch</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Trains the neural net for a given amount of epochs. </p>
+<p>Advances the game using the selected action. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">max_epoch</td><td>Maximum epoch count for training </td></tr>
+    <tr><td class="paramname">action</td><td>Current action that was selected </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Tuple of game variables to be added to replay memory </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00499">499</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="ad7600b47115646ecb5e623fd58ff1e62" name="ad7600b47115646ecb5e623fd58ff1e62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7600b47115646ecb5e623fd58ff1e62">&#9670;&#160;</a></span>run_solver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.run_solver </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>games_limit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>moves_limit</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Trains the neural net using reinforcement learning. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">max_episodes</td><td>Number of episodes to train neural net for </td></tr>
+    <tr><td class="paramname">explore_cutoff</td><td>Episode count where exploration reaches a minimum </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00176">176</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00668">668</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a80c091be2694b18946ec9fab769b56d0" name="a80c091be2694b18946ec9fab769b56d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80c091be2694b18946ec9fab769b56d0">&#9670;&#160;</a></span>train_dqn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.train_dqn </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>max_episodes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>explore_cutoff</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Trains the neural net using reinforcement learning. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">max_episodes</td><td>Number of episodes to train neural net for </td></tr>
+    <tr><td class="paramname">explore_cutoff</td><td>Episode count where exploration reaches a minimum </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>None </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00560">560</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ae441abe8d76685f40635e99d0c38c431" name="ae441abe8d76685f40635e99d0c38c431"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae441abe8d76685f40635e99d0c38c431">&#9670;&#160;</a></span>__device</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__device</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=  torch.device(<span class="stringliteral">&#39;cuda&#39;</span> <span class="keywordflow">if</span> torch.cuda.is_available() <span class="keywordflow">else</span></div>
+<div class="line">                                     <span class="stringliteral">&#39;cpu&#39;</span>)</div>
+</div><!-- fragment -->
+<p>Device used by neural nets. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00121">121</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
 <a id="a8d3cd3796193b5a674ff12bde80ddc20" name="a8d3cd3796193b5a674ff12bde80ddc20"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8d3cd3796193b5a674ff12bde80ddc20">&#9670;&#160;</a></span>__game</h2>
 
@@ -494,12 +671,12 @@ Private Attributes</h2></td></tr>
 
 <p>Game instance object. </p>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00051">51</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00097">97</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="a72834e76a0156ee0f5bf36c150c96e6a" name="a72834e76a0156ee0f5bf36c150c96e6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72834e76a0156ee0f5bf36c150c96e6a">&#9670;&#160;</a></span>__input_data</h2>
+<a id="ab053a77523714f5f434c64671260aed4" name="ab053a77523714f5f434c64671260aed4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab053a77523714f5f434c64671260aed4">&#9670;&#160;</a></span>__input_size</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -508,7 +685,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__input_data</td>
+          <td class="memname">tuple solitairesolver.SolitaireSolver.__input_size</td>
         </tr>
       </table>
   </td>
@@ -518,14 +695,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Input data array. </p>
+<p>Input size of each neural nets. </p>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00058">58</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00112">112</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="a861e3bd3360011d9ca5d04b2b18a87ef" name="a861e3bd3360011d9ca5d04b2b18a87ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a861e3bd3360011d9ca5d04b2b18a87ef">&#9670;&#160;</a></span>__net</h2>
+<a id="ab3e1a72336a44e316f52689ca2168234" name="ab3e1a72336a44e316f52689ca2168234"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3e1a72336a44e316f52689ca2168234">&#9670;&#160;</a></span>__loss</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -534,7 +711,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__net</td>
+          <td class="memname">solitairesolver.SolitaireSolver.__loss</td>
         </tr>
       </table>
   </td>
@@ -544,14 +721,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Neural net module. </p>
+<p>Object used to calculate loss for gradient descent. </p>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00054">54</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00147">147</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>
-<a id="a108ca28176a6ee2428bede28162c6823" name="a108ca28176a6ee2428bede28162c6823"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a108ca28176a6ee2428bede28162c6823">&#9670;&#160;</a></span>__output_data</h2>
+<a id="a4a909b4365847ca3d569997987028a2d" name="a4a909b4365847ca3d569997987028a2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a909b4365847ca3d569997987028a2d">&#9670;&#160;</a></span>__memory</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -560,7 +737,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">solitairesolver.SolitaireSolver.__output_data</td>
+          <td class="memname">solitairesolver.SolitaireSolver.__memory</td>
         </tr>
       </table>
   </td>
@@ -570,9 +747,215 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Output data array. </p>
+<p>Memory for storing game data used during training. </p>
 
-<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00061">61</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00109">109</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="ae776ef309cf5aa0d13f31582fa5394ab" name="ae776ef309cf5aa0d13f31582fa5394ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae776ef309cf5aa0d13f31582fa5394ab">&#9670;&#160;</a></span>__metric_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__metric_mode</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tracks and saves training performance data if true. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00103">103</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a945689b6f9ed664a163bcb61adc87107" name="a945689b6f9ed664a163bcb61adc87107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a945689b6f9ed664a163bcb61adc87107">&#9670;&#160;</a></span>__optimizers</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">list solitairesolver.SolitaireSolver.__optimizers</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Optimizers used to train neural nets. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00131">131</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a46b2e0b800988feca7aff14ca2fe8f1c" name="a46b2e0b800988feca7aff14ca2fe8f1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46b2e0b800988feca7aff14ca2fe8f1c">&#9670;&#160;</a></span>__output_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__output_size</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Output size of combined neural nets. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00115">115</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="af5e06d44208817a436670734acbd027d" name="af5e06d44208817a436670734acbd027d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5e06d44208817a436670734acbd027d">&#9670;&#160;</a></span>__params</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__params</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Solver parameters object. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00100">100</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a4f74355802738027f12059eb4b0a36fc" name="a4f74355802738027f12059eb4b0a36fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f74355802738027f12059eb4b0a36fc">&#9670;&#160;</a></span>__policy_nets</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__policy_nets</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Policy neural nets. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00125">125</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="ae26ffa7693b8bf896be01ab7e4d83ac4" name="ae26ffa7693b8bf896be01ab7e4d83ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae26ffa7693b8bf896be01ab7e4d83ac4">&#9670;&#160;</a></span>__save_results</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__save_results</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Saves the trained neural net if true. </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00106">106</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a6ff9a31898c530716379f17cdff519a1" name="a6ff9a31898c530716379f17cdff519a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ff9a31898c530716379f17cdff519a1">&#9670;&#160;</a></span>__scaler</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">solitairesolver.SolitaireSolver.__scaler = torch.amp.GradScaler(&quot;cuda&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00150">150</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
+
+</div>
+</div>
+<a id="a33495e3932c632e8fe9f3afb49105dbf" name="a33495e3932c632e8fe9f3afb49105dbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33495e3932c632e8fe9f3afb49105dbf">&#9670;&#160;</a></span>__target_nets</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">list solitairesolver.SolitaireSolver.__target_nets</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Target neural nets (used for Q-learning stability). </p>
+
+<p class="definition">Definition at line <a class="el" href="solitairesolver_8py_source.html#l00128">128</a> of file <a class="el" href="solitairesolver_8py_source.html">solitairesolver.py</a>.</p>
 
 </div>
 </div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['run_5fgame_0',['run_game',['../classsolitaire_1_1_solitaire.html#a63722373be9454391ea04a06b6897d85',1,'solitaire::Solitaire']]]
+  ['increment_5fstock_0',['increment_stock',['../classsolitaire_1_1_solitaire.html#a7b152383d619f0bd27408f3062dffe51',1,'solitaire::Solitaire']]]
 ];

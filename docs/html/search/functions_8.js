@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['use_5factive_5ffunctions_0',['use_active_functions',['../classnetrunner_1_1_net_layer.html#a44ed3554ed7ada3d786e6443493d8e6c',1,'netrunner::NetLayer']]]
+  ['train_5fdqn_0',['train_dqn',['../classsolitairesolver_1_1_solitaire_solver.html#a80c091be2694b18946ec9fab769b56d0',1,'solitairesolver::SolitaireSolver']]]
 ];

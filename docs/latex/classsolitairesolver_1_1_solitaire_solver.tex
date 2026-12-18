@@ -8,65 +8,118 @@ Contains functions for training and running the neural net.
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae12eda5187d4d16f6950fdc8d0cc6a20}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, game)
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab8ce385c398d2f4226d3aaab2d05286b}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, game, params, metric\+\_\+mode=False, save\+\_\+results=True)
 \item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a0384f68d000580d57b32ea092afd1760}{gather\+\_\+training}} (self)
-\begin{DoxyCompactList}\small\item\em Runs a game loop used to gather training data. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a168e65d8715422f2fb8c543e5e4e2320}{train\+\_\+net}} (self, max\+\_\+epoch)
-\begin{DoxyCompactList}\small\item\em Trains the neural net for a given amount of epochs. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a9c6491818bad7c6052d5539123f8f8e1}{test\+\_\+net}} (self)
-\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae0c9f3559a9149f1dc03b8ba5f921dc5}{play\+\_\+game}} (self)
-\begin{DoxyCompactList}\small\item\em Plays solitaire using the trained nural net. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a3cf9d36c82c8c4f47396c121e2a2fbde}{format\+\_\+move}} (self, move)
-\begin{DoxyCompactList}\small\item\em Formats the move array for display. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a80c091be2694b18946ec9fab769b56d0}{train\+\_\+dqn}} (self, max\+\_\+episodes, explore\+\_\+cutoff)
+\begin{DoxyCompactList}\small\item\em Trains the neural net using reinforcement learning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad7600b47115646ecb5e623fd58ff1e62}{run\+\_\+solver}} (self, games\+\_\+limit, moves\+\_\+limit)
+\begin{DoxyCompactList}\small\item\em Trains the neural net using reinforcement learning. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e}{\+\_\+\+\_\+get\+\_\+input}} (self)
-\begin{DoxyCompactList}\small\item\em Gets the neural net input from the current game state. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa288a06d598719bf1fc99e32ec686f44}{\+\_\+\+\_\+get\+\_\+output}} (self)
-\begin{DoxyCompactList}\small\item\em Gets the neural net output from the current game state. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab61666ed086dfa3eed8876196f8f92e6}{\+\_\+\+\_\+load\+\_\+training}} (self)
-\begin{DoxyCompactList}\small\item\em Loads the training data from file. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a498726da4bb8e535043c1abe180a29d8}{\+\_\+\+\_\+save\+\_\+training}} (self)
-\begin{DoxyCompactList}\small\item\em Saves the training data to file. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6197d59ca4cc919d94a91b250bdba1a3}{\+\_\+\+\_\+load\+\_\+net}} (self)
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa9bc4dfe577385bf95152f53aeebb890}{\+\_\+\+\_\+save\+\_\+nets}} (self)
+\begin{DoxyCompactList}\small\item\em Saves the neural net to file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a801010d5293216e43ed8cea22a83cb9c}{\+\_\+\+\_\+load\+\_\+nets}} (self)
 \begin{DoxyCompactList}\small\item\em Loads the neural net from file. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad0f97011baf8bbf629030255a4d1b416}{\+\_\+\+\_\+save\+\_\+net}} (self)
-\begin{DoxyCompactList}\small\item\em Saves the neural net to file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{\+\_\+\+\_\+get\+\_\+state}} (self)
+\begin{DoxyCompactList}\small\item\em Gets the current game state. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a}{\+\_\+\+\_\+get\+\_\+valid\+\_\+actions}} (self)
+\begin{DoxyCompactList}\small\item\em Reduces the action space to only the allowable actions. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614}{\+\_\+\+\_\+get\+\_\+action}} (self, state, epsilon)
+\begin{DoxyCompactList}\small\item\em Gets the action to be taken based on the game state. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5}{\+\_\+\+\_\+format\+\_\+net\+\_\+action}} (self, action)
+\begin{DoxyCompactList}\small\item\em Formats the neural net output to be used in the game engine. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab49a1d325f0bed781ef646d596908b60}{\+\_\+\+\_\+get\+\_\+reward}} (self)
+\begin{DoxyCompactList}\small\item\em Gets the reward used to train the neural nets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8266565f1dc3e53f6f1984504cacc319}{\+\_\+\+\_\+step\+\_\+game}} (self, action)
+\begin{DoxyCompactList}\small\item\em Advances the game using the selected action. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_acdc767487131a77c93e96369771a0f0a}{\+\_\+\+\_\+q\+\_\+learn}} (self)
+\begin{DoxyCompactList}\small\item\em Performs the Q learning algorithm. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a5d215f54b9c8eb4a85af6174045b085e}{\+\_\+\+\_\+soft\+\_\+update}} (self)
+\begin{DoxyCompactList}\small\item\em Performs a soft update on the target neural nets. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\+\_\+\+\_\+game}}
 \begin{DoxyCompactList}\small\item\em Game instance object. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\+\_\+\+\_\+net}}
-\begin{DoxyCompactList}\small\item\em Neural net module. \end{DoxyCompactList}\item 
-list \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\+\_\+\+\_\+input\+\_\+data}}
-\begin{DoxyCompactList}\small\item\em Input data array. \end{DoxyCompactList}\item 
-list \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\+\_\+\+\_\+output\+\_\+data}}
-\begin{DoxyCompactList}\small\item\em Output data array. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\+\_\+\+\_\+params}}
+\begin{DoxyCompactList}\small\item\em Solver parameters object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab}{\+\_\+\+\_\+metric\+\_\+mode}}
+\begin{DoxyCompactList}\small\item\em Tracks and saves training performance data if true. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae26ffa7693b8bf896be01ab7e4d83ac4}{\+\_\+\+\_\+save\+\_\+results}}
+\begin{DoxyCompactList}\small\item\em Saves the trained neural net if true. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}{\+\_\+\+\_\+memory}}
+\begin{DoxyCompactList}\small\item\em Memory for storing game data used during training. \end{DoxyCompactList}\item 
+tuple \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\+\_\+\+\_\+input\+\_\+size}}
+\begin{DoxyCompactList}\small\item\em Input size of each neural nets. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a46b2e0b800988feca7aff14ca2fe8f1c}{\+\_\+\+\_\+output\+\_\+size}}
+\begin{DoxyCompactList}\small\item\em Output size of combined neural nets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\+\_\+\+\_\+device}}
+\begin{DoxyCompactList}\small\item\em Device used by neural nets. \end{DoxyCompactList}\item 
+list \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\+\_\+\+\_\+policy\+\_\+nets}}
+\begin{DoxyCompactList}\small\item\em Policy neural nets. \end{DoxyCompactList}\item 
+list \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\+\_\+\+\_\+target\+\_\+nets}}
+\begin{DoxyCompactList}\small\item\em Target neural nets (used for Q-\/learning stability). \end{DoxyCompactList}\item 
+list \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}{\+\_\+\+\_\+optimizers}}
+\begin{DoxyCompactList}\small\item\em Optimizers used to train neural nets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab3e1a72336a44e316f52689ca2168234}{\+\_\+\+\_\+loss}}
+\begin{DoxyCompactList}\small\item\em Object used to calculate loss for gradient descent. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1}{\+\_\+\+\_\+scaler}} = torch.\+amp.\+Grad\+Scaler("{}cuda"{})
+\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
 Contains functions for training and running the neural net. 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00045}{45}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00087}{87}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
 
 
 \label{doc-constructors}
 \Hypertarget{classsolitairesolver_1_1_solitaire_solver_doc-constructors}
 \doxysubsection{Constructor \& Destructor Documentation}
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ae12eda5187d4d16f6950fdc8d0cc6a20}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_init\_\_@{\_\_init\_\_}}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ab8ce385c398d2f4226d3aaab2d05286b}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_init\_\_@{\_\_init\_\_}}
 \index{\_\_init\_\_@{\_\_init\_\_}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
 \doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ae12eda5187d4d16f6950fdc8d0cc6a20} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{game}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ab8ce385c398d2f4226d3aaab2d05286b} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{game}{, }\item[{}]{params}{, }\item[{}]{metric\+\_\+mode}{ = {\ttfamily False}, }\item[{}]{save\+\_\+results}{ = {\ttfamily True}}\end{DoxyParamCaption})}
 
 
 \begin{DoxyParams}{Parameters}
 {\em game} & Game instance object \\
+\hline
+{\em params} & Solver parameters object \\
+\hline
+{\em metric\+\_\+mode} & Tracks and saves training performance data if true \\
+\hline
+{\em save\+\_\+results} & Saves the trained neural net if true \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Solitaire solver object 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00093}{93}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_format\_net\_action@{\_\_format\_net\_action}}
+\index{\_\_format\_net\_action@{\_\_format\_net\_action}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_format\_net\_action()}{\_\_format\_net\_action()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+format\+\_\+net\+\_\+action (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{action}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Formats the neural net output to be used in the game engine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em action} & Current action that was selected \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -74,52 +127,88 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00048}{48}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00349}{349}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_get\_action@{\_\_get\_action}}
+\index{\_\_get\_action@{\_\_get\_action}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_get\_action()}{\_\_get\_action()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+get\+\_\+action (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{state}{, }\item[{}]{epsilon}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-\label{doc-func-members}
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_doc-func-members}
-\doxysubsection{Member Function Documentation}
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_get\_input@{\_\_get\_input}}
-\index{\_\_get\_input@{\_\_get\_input}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_get\_input()}{\_\_get\_input()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+get\+\_\+input (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+Gets the action to be taken based on the game state. 
 
 
-
-Gets the neural net input from the current game state. 
-
+\begin{DoxyParams}{Parameters}
+{\em state} & Current game state \\
+\hline
+{\em epsilon} & Current epsilon value \\
+\hline
+\end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Input array 
+Tuple of action and boolean where true the model was used 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00070}{70}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00333}{333}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_aa288a06d598719bf1fc99e32ec686f44}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_get\_output@{\_\_get\_output}}
-\index{\_\_get\_output@{\_\_get\_output}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_get\_output()}{\_\_get\_output()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_aa288a06d598719bf1fc99e32ec686f44} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+get\+\_\+output (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ab49a1d325f0bed781ef646d596908b60}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_get\_reward@{\_\_get\_reward}}
+\index{\_\_get\_reward@{\_\_get\_reward}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_get\_reward()}{\_\_get\_reward()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ab49a1d325f0bed781ef646d596908b60} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+get\+\_\+reward (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Gets the neural net output from the current game state. 
+Gets the reward used to train the neural nets. 
 
 \begin{DoxyReturn}{Returns}
-Output array 
+Tuple of reward and boolean of action validity 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00104}{104}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00390}{390}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a6197d59ca4cc919d94a91b250bdba1a3}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_load\_net@{\_\_load\_net}}
-\index{\_\_load\_net@{\_\_load\_net}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_load\_net()}{\_\_load\_net()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a6197d59ca4cc919d94a91b250bdba1a3} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+load\+\_\+net (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_get\_state@{\_\_get\_state}}
+\index{\_\_get\_state@{\_\_get\_state}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_get\_state()}{\_\_get\_state()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+get\+\_\+state (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Gets the current game state. 
+
+\begin{DoxyReturn}{Returns}
+Game state array 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00174}{174}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_get\_valid\_actions@{\_\_get\_valid\_actions}}
+\index{\_\_get\_valid\_actions@{\_\_get\_valid\_actions}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_get\_valid\_actions()}{\_\_get\_valid\_actions()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+get\+\_\+valid\+\_\+actions (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Reduces the action space to only the allowable actions. 
+
+\begin{DoxyReturn}{Returns}
+Valid action space 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00213}{213}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a801010d5293216e43ed8cea22a83cb9c}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_load\_nets@{\_\_load\_nets}}
+\index{\_\_load\_nets@{\_\_load\_nets}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_load\_nets()}{\_\_load\_nets()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a801010d5293216e43ed8cea22a83cb9c} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+load\+\_\+nets (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -132,28 +221,28 @@ True if the file exists
 
 Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00161}{161}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ab61666ed086dfa3eed8876196f8f92e6}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_load\_training@{\_\_load\_training}}
-\index{\_\_load\_training@{\_\_load\_training}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_load\_training()}{\_\_load\_training()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ab61666ed086dfa3eed8876196f8f92e6} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+load\+\_\+training (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_acdc767487131a77c93e96369771a0f0a}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_q\_learn@{\_\_q\_learn}}
+\index{\_\_q\_learn@{\_\_q\_learn}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_q\_learn()}{\_\_q\_learn()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_acdc767487131a77c93e96369771a0f0a} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+q\+\_\+learn (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Loads the training data from file. 
+Performs the Q learning algorithm. 
 
 \begin{DoxyReturn}{Returns}
-True if the file exists 
+Average loss value 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00133}{133}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00512}{512}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ad0f97011baf8bbf629030255a4d1b416}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_save\_net@{\_\_save\_net}}
-\index{\_\_save\_net@{\_\_save\_net}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_save\_net()}{\_\_save\_net()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ad0f97011baf8bbf629030255a4d1b416} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+save\+\_\+net (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_aa9bc4dfe577385bf95152f53aeebb890}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_save\_nets@{\_\_save\_nets}}
+\index{\_\_save\_nets@{\_\_save\_nets}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_save\_nets()}{\_\_save\_nets()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_aa9bc4dfe577385bf95152f53aeebb890} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+save\+\_\+nets (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
@@ -164,99 +253,62 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00170}{170}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00154}{154}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a498726da4bb8e535043c1abe180a29d8}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_save\_training@{\_\_save\_training}}
-\index{\_\_save\_training@{\_\_save\_training}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_save\_training()}{\_\_save\_training()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a498726da4bb8e535043c1abe180a29d8} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+save\+\_\+training (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Saves the training data to file. 
-
-\begin{DoxyReturn}{Returns}
-None 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00143}{143}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
-
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a3cf9d36c82c8c4f47396c121e2a2fbde}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!format\_move@{format\_move}}
-\index{format\_move@{format\_move}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{format\_move()}{format\_move()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a3cf9d36c82c8c4f47396c121e2a2fbde} 
-solitairesolver.\+Solitaire\+Solver.\+format\+\_\+move (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{move}{}\end{DoxyParamCaption})}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a5d215f54b9c8eb4a85af6174045b085e}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_soft\_update@{\_\_soft\_update}}
+\index{\_\_soft\_update@{\_\_soft\_update}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_soft\_update()}{\_\_soft\_update()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a5d215f54b9c8eb4a85af6174045b085e} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+soft\+\_\+update (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Formats the move array for display. 
-
-\begin{DoxyReturn}{Returns}
-Formatted array 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00253}{253}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
-
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a0384f68d000580d57b32ea092afd1760}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!gather\_training@{gather\_training}}
-\index{gather\_training@{gather\_training}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{gather\_training()}{gather\_training()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a0384f68d000580d57b32ea092afd1760} 
-solitairesolver.\+Solitaire\+Solver.\+gather\+\_\+training (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
-
-
-
-Runs a game loop used to gather training data. 
+Performs a soft update on the target neural nets. 
 
 \begin{DoxyReturn}{Returns}
 None 
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00149}{149}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00547}{547}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ae0c9f3559a9149f1dc03b8ba5f921dc5}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!play\_game@{play\_game}}
-\index{play\_game@{play\_game}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{play\_game()}{play\_game()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ae0c9f3559a9149f1dc03b8ba5f921dc5} 
-solitairesolver.\+Solitaire\+Solver.\+play\+\_\+game (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
-
-
-
-Plays solitaire using the trained nural net. 
-
-\begin{DoxyReturn}{Returns}
-None 
-\end{DoxyReturn}
-
-
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00240}{240}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
-
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a9c6491818bad7c6052d5539123f8f8e1}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!test\_net@{test\_net}}
-\index{test\_net@{test\_net}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{test\_net()}{test\_net()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a9c6491818bad7c6052d5539123f8f8e1} 
-solitairesolver.\+Solitaire\+Solver.\+test\+\_\+net (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a8266565f1dc3e53f6f1984504cacc319}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_step\_game@{\_\_step\_game}}
+\index{\_\_step\_game@{\_\_step\_game}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_step\_game()}{\_\_step\_game()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a8266565f1dc3e53f6f1984504cacc319} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+step\+\_\+game (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{action}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00208}{208}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
-
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a168e65d8715422f2fb8c543e5e4e2320}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!train\_net@{train\_net}}
-\index{train\_net@{train\_net}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{train\_net()}{train\_net()}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a168e65d8715422f2fb8c543e5e4e2320} 
-solitairesolver.\+Solitaire\+Solver.\+train\+\_\+net (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{max\+\_\+epoch}{}\end{DoxyParamCaption})}
-
-
-
-Trains the neural net for a given amount of epochs. 
+Advances the game using the selected action. 
 
 
 \begin{DoxyParams}{Parameters}
-{\em max\+\_\+epoch} & Maximum epoch count for training \\
+{\em action} & Current action that was selected \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Tuple of game variables to be added to replay memory 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00499}{499}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ad7600b47115646ecb5e623fd58ff1e62}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!run\_solver@{run\_solver}}
+\index{run\_solver@{run\_solver}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{run\_solver()}{run\_solver()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ad7600b47115646ecb5e623fd58ff1e62} 
+solitairesolver.\+Solitaire\+Solver.\+run\+\_\+solver (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{games\+\_\+limit}{, }\item[{}]{moves\+\_\+limit}{}\end{DoxyParamCaption})}
+
+
+
+Trains the neural net using reinforcement learning. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em max\+\_\+episodes} & Number of episodes to train neural net for \\
+\hline
+{\em explore\+\_\+cutoff} & Episode count where exploration reaches a minimum \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -264,13 +316,57 @@ None
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00176}{176}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00668}{668}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a80c091be2694b18946ec9fab769b56d0}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!train\_dqn@{train\_dqn}}
+\index{train\_dqn@{train\_dqn}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{train\_dqn()}{train\_dqn()}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a80c091be2694b18946ec9fab769b56d0} 
+solitairesolver.\+Solitaire\+Solver.\+train\+\_\+dqn (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{max\+\_\+episodes}{, }\item[{}]{explore\+\_\+cutoff}{}\end{DoxyParamCaption})}
+
+
+
+Trains the neural net using reinforcement learning. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em max\+\_\+episodes} & Number of episodes to train neural net for \\
+\hline
+{\em explore\+\_\+cutoff} & Episode count where exploration reaches a minimum \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00560}{560}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
 
 
 \label{doc-variable-members}
 \Hypertarget{classsolitairesolver_1_1_solitaire_solver_doc-variable-members}
 \doxysubsection{Member Data Documentation}
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_device@{\_\_device}}
+\index{\_\_device@{\_\_device}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_device}{\_\_device}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+device\hspace{0.3cm}{\ttfamily [private]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ torch.device(\textcolor{stringliteral}{'cuda'}\ \textcolor{keywordflow}{if}\ torch.cuda.is\_available()\ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'cpu'})}
+
+\end{DoxyCode}
+
+
+Device used by neural nets. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00121}{121}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
 \Hypertarget{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_game@{\_\_game}}
 \index{\_\_game@{\_\_game}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
 \doxysubsubsection{\texorpdfstring{\_\_game}{\_\_game}}
@@ -283,52 +379,160 @@ Game instance object.
 
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00051}{51}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00097}{97}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_input\_data@{\_\_input\_data}}
-\index{\_\_input\_data@{\_\_input\_data}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_input\_data}{\_\_input\_data}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+input\+\_\+data\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-Input data array. 
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_input\_size@{\_\_input\_size}}
+\index{\_\_input\_size@{\_\_input\_size}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_input\_size}{\_\_input\_size}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4} 
+tuple solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+input\+\_\+size\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00058}{58}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
-
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_net@{\_\_net}}
-\index{\_\_net@{\_\_net}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_net}{\_\_net}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+net\hspace{0.3cm}{\ttfamily [private]}}
+Input size of each neural nets. 
 
 
 
-Neural net module. 
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00112}{112}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ab3e1a72336a44e316f52689ca2168234}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_loss@{\_\_loss}}
+\index{\_\_loss@{\_\_loss}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_loss}{\_\_loss}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ab3e1a72336a44e316f52689ca2168234} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+loss\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00054}{54}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
-
-\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_output\_data@{\_\_output\_data}}
-\index{\_\_output\_data@{\_\_output\_data}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
-\doxysubsubsection{\texorpdfstring{\_\_output\_data}{\_\_output\_data}}
-{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823} 
-solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+output\+\_\+data\hspace{0.3cm}{\ttfamily [private]}}
+Object used to calculate loss for gradient descent. 
 
 
 
-Output data array. 
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00147}{147}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_memory@{\_\_memory}}
+\index{\_\_memory@{\_\_memory}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_memory}{\_\_memory}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+memory\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
-Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00061}{61}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+Memory for storing game data used during training. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00109}{109}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_metric\_mode@{\_\_metric\_mode}}
+\index{\_\_metric\_mode@{\_\_metric\_mode}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_metric\_mode}{\_\_metric\_mode}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+metric\+\_\+mode\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Tracks and saves training performance data if true. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00103}{103}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_optimizers@{\_\_optimizers}}
+\index{\_\_optimizers@{\_\_optimizers}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_optimizers}{\_\_optimizers}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107} 
+list solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+optimizers\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Optimizers used to train neural nets. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00131}{131}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a46b2e0b800988feca7aff14ca2fe8f1c}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_output\_size@{\_\_output\_size}}
+\index{\_\_output\_size@{\_\_output\_size}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_output\_size}{\_\_output\_size}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a46b2e0b800988feca7aff14ca2fe8f1c} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+output\+\_\+size\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Output size of combined neural nets. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00115}{115}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_params@{\_\_params}}
+\index{\_\_params@{\_\_params}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_params}{\_\_params}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+params\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Solver parameters object. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00100}{100}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_policy\_nets@{\_\_policy\_nets}}
+\index{\_\_policy\_nets@{\_\_policy\_nets}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_policy\_nets}{\_\_policy\_nets}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+policy\+\_\+nets\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Policy neural nets. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00125}{125}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_ae26ffa7693b8bf896be01ab7e4d83ac4}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_save\_results@{\_\_save\_results}}
+\index{\_\_save\_results@{\_\_save\_results}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_save\_results}{\_\_save\_results}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_ae26ffa7693b8bf896be01ab7e4d83ac4} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+save\+\_\+results\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Saves the trained neural net if true. 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00106}{106}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_scaler@{\_\_scaler}}
+\index{\_\_scaler@{\_\_scaler}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_scaler}{\_\_scaler}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1} 
+solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+scaler = torch.\+amp.\+Grad\+Scaler("{}cuda"{})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00150}{150}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
+
+\Hypertarget{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}\index{solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}!\_\_target\_nets@{\_\_target\_nets}}
+\index{\_\_target\_nets@{\_\_target\_nets}!solitairesolver.SolitaireSolver@{solitairesolver.SolitaireSolver}}
+\doxysubsubsection{\texorpdfstring{\_\_target\_nets}{\_\_target\_nets}}
+{\footnotesize\ttfamily \label{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf} 
+list solitairesolver.\+Solitaire\+Solver.\+\_\+\+\_\+target\+\_\+nets\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Target neural nets (used for Q-\/learning stability). 
+
+
+
+Definition at line \mbox{\hyperlink{solitairesolver_8py_source_l00128}{128}} of file \mbox{\hyperlink{solitairesolver_8py_source}{solitairesolver.\+py}}.
 
 
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-solitairesolver.\+py\end{DoxyCompactItemize}
+\mbox{\hyperlink{solitairesolver_8py}{solitairesolver.\+py}}\end{DoxyCompactItemize}

@@ -1,9 +1,9 @@
 var indexSectionsWithContent =
 {
-  0: "_bcdfgmpqrstw",
+  0: "_bcdfgimpqrstw",
   1: "ps",
   2: "s",
-  3: "_dfgprt",
+  3: "_cdfgimrt",
   4: "_cdfmqrstw",
   5: "bs"
 };

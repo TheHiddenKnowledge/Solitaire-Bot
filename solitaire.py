@@ -2,12 +2,14 @@
 # This project aims to create a simple solitaire game using pygame,
 # as well as a solver for the game.
 # @par Latest Release:
-# V1.1.1 - 2/27/2026
+# V1.2.1 - 12/18/2026
 # @par Created by: I. Finney
 # @par Revision History:
-# @version 1.0 Initial release.
-# @version 1.1 Initial implementation of solver.
+# @version 1.0.0 Initial release.
+# @version 1.1.0 Initial implementation of solver.
 # @version 1.1.1 Changed neural net structure.
+# @version 1.2.0 Added reinforcement learning.
+# @version 1.2.1 Improved learning by using DDQN and better exploration.
 
 ## @file solitaire.py
 # @brief Implements a fully functional version of solitaire using pygame.
@@ -20,9 +22,14 @@ import math
 ## @class Solitaire
 # @brief Contains methods and attributes used for running solitaire.
 class Solitaire:
-    ## @return Solitaire object
-    def __init__(self):
-        pygame.init()
+    ## @param disable_render Disables pygame if true
+    # @param disable_clicks Disables user input if true
+    # @return Solitaire game object
+    def __init__(self, disable_render=False, disable_clicks=False):
+        self.disable_render = disable_render
+        self.disable_clicks = disable_clicks
+        if not self.disable_render:
+            pygame.init()
 
         ## @brief Screen background color
         # @hideinitializer
@@ -72,14 +79,16 @@ class Solitaire:
         self.__screen_height = total_height + 2 * self.__window_margin
         ## @brief Clock object for pygame
         # @hideinitializer
-        self.__clock = pygame.time.Clock()
+        if not self.disable_render:
+            self.__clock = pygame.time.Clock()
         ## @brief The game has been quit if true
         # @hideinitializer
         self.quit = False
         ## @brief Game screen object
         # @hideinitializer
-        self.__screen = pygame.display.set_mode((self.__screen_width,
-                                               self.__screen_height))
+        if not self.disable_render:
+            self.__screen = pygame.display.set_mode((self.__screen_width,
+                                                   self.__screen_height))
 
         ## @brief Boolean determining if a card is selected
         # @hideinitializer
@@ -125,7 +134,7 @@ class Solitaire:
             self.__tableau_positions.append(position_column)
         ## @brief Boolean for tracking if a card was flipped in the tableau
         # @hideinitializer
-        self.__card_flipped = False
+        self.card_flipped = False
 
         ## @brief Array of card indices in the stock
         # @hideinitializer
@@ -182,7 +191,7 @@ class Solitaire:
         self.move_made = False
         ## @brief Score tracking variable
         # @hideinitializer
-        self.__score = 0
+        self.score = 0
         ## @brief Time tracking variable
         # @hideinitializer
         self.__time = 0
@@ -206,7 +215,7 @@ class Solitaire:
     def reset_game(self):
         # Resetting GUI variables
         self.__moves = 0
-        self.__score = 0
+        self.score = 0
         self.__time = 0
         self.win = False
         self.__clear_selected_cards()
@@ -323,7 +332,7 @@ class Solitaire:
                          self.__reset_rect, border_radius = 5, width = 0)
         self.__screen.blit(reset, reset_rect)
         # Score label
-        score_text = 'Score: ' + str(self.__score)
+        score_text = 'Score: ' + str(self.score)
         score = font.render(score_text, True, (255, 255, 255))
         score_rect = moves.get_rect()
         score_rect.center = (int(3 * self.__screen_width / 4),
@@ -436,12 +445,10 @@ class Solitaire:
             else:
                 return False
         elif self.src_entity[0] == 'stock_reveal':
-            if self.src_entity[1] == 0:
-                if self.stock_idx < 0:
-                    return False
-                src_card = self.cards[self.stock[self.stock_idx]]
-            else:
+            if self.src_entity[1] != -1 or self.stock_idx < 0:
                 return False
+            else:
+                src_card = self.cards[self.stock[self.stock_idx]]
         elif self.src_entity[0] == 'foundation':
             if 0 <= self.src_entity[1] <= 3:
                 rank = 12
@@ -449,7 +456,7 @@ class Solitaire:
                     if self.found_idxs[self.src_entity[1]][a] < 0:
                         rank = a - 1
                         break
-                if rank < 0:
+                if rank <= 0:
                     return False
                 card_idx = self.found_idxs[self.src_entity[1]][rank]
                 src_card = self.cards[card_idx]
@@ -527,7 +534,7 @@ class Solitaire:
             return False
 
     ## @brief Moves card(s) from one place to another.
-    # @return None
+    # @return True if the card can be moved
     def move_cards(self):
         if not self.can_card_move():
             return False
@@ -556,7 +563,9 @@ class Solitaire:
                     idx = self.tableau[src_col][src_row - 1]
                     if self.cards[idx].flipped:
                         self.cards[idx].flipped = False
-                        self.__card_flipped = True
+                        self.card_flipped = True
+                else:
+                    self.card_flipped = True
             elif self.dest_entity[0] == 'tableau_pile':
                 for a in range(src_row, len(self.tableau[src_col])):
                     aug_idx = a - src_row
@@ -568,7 +577,7 @@ class Solitaire:
                     idx = self.tableau[src_col][src_row - 1]
                     if self.cards[idx].flipped:
                         self.cards[idx].flipped = False
-                        self.__card_flipped = True
+                        self.card_flipped = True
             elif self.dest_entity[0] == 'foundation':
                 rank = 12
                 for a in range(len(self.found_idxs[self.dest_entity[1]])):
@@ -583,7 +592,7 @@ class Solitaire:
                     idx = self.tableau[src_col][src_row - 1]
                     if self.cards[idx].flipped:
                         self.cards[idx].flipped = False
-                        self.__card_flipped = True
+                        self.card_flipped = True
         elif self.src_entity[0] == 'stock_reveal':
             if self.dest_entity[0] == 'tableau_card':
                 self.tableau[dest_col][dest_row + 1] = (
@@ -733,7 +742,7 @@ class Solitaire:
             self.__clear_selected_cards()
 
     ## @brief Gets the score increment for the game based on the last move.
-    # @return The score increment based on the move
+    # @return None
     def get_move_score(self):
         move_score = 0
         if self.src_entity[0] == 'tableau_card':
@@ -742,15 +751,19 @@ class Solitaire:
         elif self.src_entity[0] == 'stock_reveal':
             if self.dest_entity[0] == 'tableau_card':
                 move_score += 5
+            elif self.dest_entity[0] == 'tableau_pile':
+                move_score += 5
+            elif self.dest_entity[0] == 'foundation':
+                move_score += 10
         elif self.src_entity[0] == 'stock_hidden':
             if self.stock_idx == -1:
                 move_score -= 100
         elif self.src_entity[0] == 'foundation':
             if self.dest_entity[0] == 'tableau_card':
                 move_score -= 15
-        if self.__card_flipped:
+        if self.card_flipped:
             move_score += 5
-        return move_score
+        self.score += move_score
 
     ## @brief Checks if the game is won.
     # @return None
@@ -764,12 +777,13 @@ class Solitaire:
                 win_check *= 0
         self.win = (win_check == 1)
 
-    ## @brief Runs the game (must be in a continuous loop).
+    ## @brief Runs the game logic (must be in a loop).
     # @return None
-    def run_game(self, has_solver):
-        self.__card_flipped = False
+    def run_game(self):
+        self.move_made = False
+        self.card_flipped = False
         prev_moves = self.__moves
-        if not has_solver:
+        if not self.disable_render and not self.disable_clicks:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.quit = True
@@ -791,13 +805,16 @@ class Solitaire:
                 self.__time_deduct = True
             elif int(self.__time) % 10:
                 self.__time_deduct = False
-            self.__score += time_score
+            self.score += time_score
         if self.__moves > prev_moves:
-            self.__score += self.get_move_score()
-        if self.__score < 0:
-            self.__score = 0
+            self.move_made = True
+            self.get_move_score()
+        if self.score < 0:
+            self.score = 0
         self.__get_game_win()
 
+    ## @brief Draws the entire game (must be in a loop).
+    # @return None
     def draw_game(self):
         self.__screen.fill(self.__screen_color)
         self.__get_card_positions()
@@ -806,6 +823,7 @@ class Solitaire:
         if not self.win:
             self.__time += self.__clock.get_time() / 1000
         self.__clock.tick(60)
+        pygame.event.pump()
         pygame.display.flip()
 
 ## @class PlayingCard

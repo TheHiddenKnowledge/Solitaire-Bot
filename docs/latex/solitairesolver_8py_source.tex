@@ -1,248 +1,661 @@
 \doxysection{solitairesolver.\+py}
-\hypertarget{solitairesolver_8py_source}{}\label{solitairesolver_8py_source}
+\hypertarget{solitairesolver_8py_source}{}\label{solitairesolver_8py_source}\mbox{\hyperlink{solitairesolver_8py}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00001}00001\ \textcolor{keyword}{import}\ torch}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00002}00002\ \textcolor{keyword}{import}\ torch.nn\ \textcolor{keyword}{as}\ nn}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00003}00003\ \textcolor{keyword}{import}\ torch.optim\ \textcolor{keyword}{as}\ optim}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00004}00004\ \textcolor{keyword}{import}\ pickle}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00005}00005\ \textcolor{keyword}{import}\ time}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00006}00006\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00009}00009\ INPUT\_SIZE\ =\ 7\ *\ 20\ +\ 6}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00012}00012\ MOVES\_SIZE\ =\ 6}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00004}00004\ \textcolor{keyword}{import}\ torch}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00005}00005\ \textcolor{keyword}{import}\ torch.nn\ \textcolor{keyword}{as}\ nn}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00006}00006\ \textcolor{keyword}{import}\ torch.optim\ \textcolor{keyword}{as}\ optim}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00007}00007\ \textcolor{keyword}{from}\ dataclasses\ \textcolor{keyword}{import}\ dataclass}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00008}00008\ \textcolor{keyword}{from}\ collections\ \textcolor{keyword}{import}\ deque}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00009}00009\ \textcolor{keyword}{import}\ random}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00010}00010\ \textcolor{keyword}{import}\ pandas\ \textcolor{keyword}{as}\ pd}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00011}00011\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00012}00012\ }
 \DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00013}00013\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00015}00015\ CARDS\_SIZE\ =\ 53}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00016}00016\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00017}00017\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00019}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{00019}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{SolitaireNet}}(nn.Module):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00020}00020\ \ \ \ \ \textcolor{comment}{\#\ @return\ None}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00021}00021\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00022}00022\ \ \ \ \ \ \ \ \ super(SolitaireNet,\ self).\_\_init\_\_()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00023}00023\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a1c60718f322bd9f6132de3eb12389c08}{fc1}}\ =\ nn.Linear(INPUT\_SIZE,\ INPUT\_SIZE)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_aca62d8b3c2f9d95f42903ee2b0fcd9cf}{fc2}}\ =\ nn.Linear(2\ *\ INPUT\_SIZE,\ 2\ *\ INPUT\_SIZE)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a68a81fc1ef98ddc72d184182496af7cc}{fc3}}\ =\ nn.Linear(INPUT\_SIZE,\ 2\ *\ MOVES\_SIZE\ +\ 2\ *\ CARDS\_SIZE)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00026}00026\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00027}00027\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00030}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_abe37067dc6f688e206c063d62705c24a}{00030}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_abe37067dc6f688e206c063d62705c24a}{forward}}(self,\ layer):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ layer\ =\ torch.sigmoid(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a1c60718f322bd9f6132de3eb12389c08}{fc1}}(layer))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ layer\ =\ torch.relu(self.fc2(layer))}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00015}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{00015}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{SolitaireNet}}(nn.Module):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00016}00016\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00020}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a02df6514cb586a9b74fe352340dfd8ff}{00020}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a02df6514cb586a9b74fe352340dfd8ff}{\_\_init\_\_}}(self,\ input\_size,\ hidden\_size,\ output\_size):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ super(SolitaireNet,\ self).\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a02df6514cb586a9b74fe352340dfd8ff}{\_\_init\_\_}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00022}00022\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a1c60718f322bd9f6132de3eb12389c08}{fc1}}\ =\ nn.Linear(input\_size,\ hidden\_size)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00023}00023\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_aca62d8b3c2f9d95f42903ee2b0fcd9cf}{fc2}}\ =\ nn.Linear(hidden\_size,\ hidden\_size)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a68a81fc1ef98ddc72d184182496af7cc}{fc3}}\ =\ nn.Linear(hidden\_size,\ output\_size)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00026}00026\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00029}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_abe37067dc6f688e206c063d62705c24a}{00029}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_abe37067dc6f688e206c063d62705c24a}{forward}}(self,\ layer):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00030}00030\ \ \ \ \ \ \ \ \ layer\ =\ torch.relu(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a1c60718f322bd9f6132de3eb12389c08}{fc1}}(layer))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ layer\ =\ torch.relu(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_aca62d8b3c2f9d95f42903ee2b0fcd9cf}{fc2}}(layer))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ layer\ =\ torch.relu(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_aca62d8b3c2f9d95f42903ee2b0fcd9cf}{fc2}}(layer))}
 \DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ layer\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net_a68a81fc1ef98ddc72d184182496af7cc}{fc3}}(layer)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ moves\_2\_idx\ =\ MOVES\_SIZE\ +\ CARDS\_SIZE}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ card\_2\_idx\ =\ moves\_2\_idx\ +\ MOVES\_SIZE\ +\ CARDS\_SIZE}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ moves\_1\ =\ layer[:,\ 0:MOVES\_SIZE]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ cards\_1\ =\ layer[:,\ MOVES\_SIZE:moves\_2\_idx]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ moves\_2\ =\ layer[:,\ moves\_2\_idx:moves\_2\_idx\ +\ MOVES\_SIZE]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ cards\_2\ =\ layer[:,\ moves\_2\_idx\ +\ MOVES\_SIZE:card\_2\_idx]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ layer\ =\ [moves\_1,\ cards\_1,\ moves\_2,\ cards\_2]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00041}00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ layer}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00042}00042\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00043}00043\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00045}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver}{00045}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver}{SolitaireSolver}}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00046}00046\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00048}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae12eda5187d4d16f6950fdc8d0cc6a20}{00048}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae12eda5187d4d16f6950fdc8d0cc6a20}{\_\_init\_\_}}(self,\ game):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00051}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{00051}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}\ =\ game}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00054}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{00054}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}\ =\ \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{SolitaireNet}}()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00055}00055\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00058}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{00058}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\_\_input\_data}}\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00061}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{00061}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00062}00062\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab61666ed086dfa3eed8876196f8f92e6}{\_\_load\_training}}():}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'No\ training\ data\ present.'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6197d59ca4cc919d94a91b250bdba1a3}{\_\_load\_net}}():}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'No\ saved\ neural\ net\ present.'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00067}00067\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00068}00068\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00070}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e}{00070}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e}{\_\_get\_input}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ game\_input\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau)):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a])):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_idx\ >=\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].flipped:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_input.append(0)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_input.append(card\_idx\ +\ 1)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_input.append(0)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx\ >=\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ game\_input.append((self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock[}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx]\ +\ 1))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ game\_input.append(0)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ stock\_count\ =\ 0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock)):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock[a]\ >=\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stock\_count\ +=\ 1}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ game\_input.append(stock\_count)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs)):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ found\_idx\ =\ 0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a])):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][b]\ >=\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ found\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][b]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ game\_input.append(found\_idx)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ game\_input}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00101}00101\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00102}00102\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00104}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa288a06d598719bf1fc99e32ec686f44}{00104}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa288a06d598719bf1fc99e32ec686f44}{\_\_get\_output}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ game\_output\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ entity\_names\ =\ [\textcolor{stringliteral}{'none'},\ \textcolor{stringliteral}{'stock\_reveal'},\ \textcolor{stringliteral}{'stock\_hidden'},}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'foundation'},\ \textcolor{stringliteral}{'tableau\_card'},\ \textcolor{stringliteral}{'tableau\_pile'}]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ card\_structs\ =\ [self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity,\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(2):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ moves\_output\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(MOVES\_SIZE):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ move\_idx\ =\ entity\_names.index(card\_structs[a][0])}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ ==\ move\_idx:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ moves\_output.append(1)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ moves\_output.append(0)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ cards\_output\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(CARDS\_SIZE):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ card\_structs[a][1]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (card\_structs[a][0]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'foundation'},\ \textcolor{stringliteral}{'tableau\_card'},\ \textcolor{stringliteral}{'tableau\_pile'}]):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ +=\ 1}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ ==\ card\_idx:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cards\_output.append(1)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cards\_output.append(0)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ \ \ game\_output.append(moves\_output)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ game\_output.append(cards\_output)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ game\_output}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00130}00130\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00131}00131\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00133}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab61666ed086dfa3eed8876196f8f92e6}{00133}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab61666ed086dfa3eed8876196f8f92e6}{\_\_load\_training}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(\textcolor{stringliteral}{'data/data.pkl'},\ \textcolor{stringliteral}{'rb'})\ \textcolor{keyword}{as}\ file:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\_\_input\_data}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}\ =\ pickle.load(file)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ FileNotFoundError:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00140}00140\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00141}00141\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00143}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a498726da4bb8e535043c1abe180a29d8}{00143}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a498726da4bb8e535043c1abe180a29d8}{\_\_save\_training}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ open(\textcolor{stringliteral}{'data/data.pkl'},\ \textcolor{stringliteral}{'wb'})\ \textcolor{keyword}{as}\ file:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ pickle.dump((self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\_\_input\_data}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}),\ file)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00146}00146\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00147}00147\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00149}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a0384f68d000580d57b32ea092afd1760}{00149}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a0384f68d000580d57b32ea092afd1760}{gather\_training}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.quit:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ game\_state\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e}{\_\_get\_input}}()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.run\_game()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.move\_made:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\_\_input\_data}}.append(game\_state)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa288a06d598719bf1fc99e32ec686f44}{\_\_get\_output}}())}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00156}00156\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.quit:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a498726da4bb8e535043c1abe180a29d8}{\_\_save\_training}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ layer}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00038}00038\ \textcolor{preprocessor}{@dataclass(frozen=True)}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00039}\mbox{\hyperlink{classsolitairesolver_1_1_solver_params}{00039}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classsolitairesolver_1_1_solver_params}{SolverParams}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00040}00040\ \ \ \ \ memory\_size:\ int\ =\ 100000}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00041}00041\ \ \ \ \ batch\_size:\ int\ =\ 512}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00042}00042\ \ \ \ \ tau:\ float\ =\ .001}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00043}00043\ \ \ \ \ q\_learn\_freq:\ int\ =\ 25}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00044}00044\ \ \ \ \ total\_moves\_limit:\ int\ =\ 200}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00045}00045\ \ \ \ \ stock\_move\_limit:\ int\ =\ 200}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00046}00046\ \ \ \ \ gamma:\ float\ =\ .95}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00047}00047\ \ \ \ \ epsilon\_start:\ int\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00048}00048\ \ \ \ \ epsilon\_end:\ float\ =\ .01}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00049}00049\ \ \ \ \ linear\_decay:\ bool\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00050}00050\ \ \ \ \ learning\_rate:\ float\ =\ .0001}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00051}00051\ \ \ \ \ hidden\_layer\_size:\ int\ =\ 512}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00053}00053\ \ \ \ \ \textcolor{keyword}{def\ }\_\_post\_init\_\_(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a8ec6b03cb650ada19980464650aea8f7}{memory\_size}}\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Memory\ size\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_ac11f249525c60f32b22f77047444ad14}{batch\_size}}\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Batch\ size\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a35f0b51a2ded2959b059b5176e79731a}{tau}}\ <=\ 0\ \textcolor{keywordflow}{or}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a35f0b51a2ded2959b059b5176e79731a}{tau}}\ >\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Tau\ must\ be\ between\ 0\ and\ 1.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_ae7da4ddb5d7d12c14fdc2d3c11897684}{q\_learn\_freq}}\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Learning\ frequency\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_ae7da4ddb5d7d12c14fdc2d3c11897684}{q\_learn\_freq}}\ >\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a1522ee40bcaac9cbf86f1e8fde199b07}{total\_moves\_limit}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Learning\ frequency\ cannot\ be\ greater\ than\ total\ moves\ limit.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a1522ee40bcaac9cbf86f1e8fde199b07}{total\_moves\_limit}}\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Total\ moves\ limit\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_abaa8d7fc01e0e0ac89d83191aba7daed}{stock\_move\_limit}}\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Stock\ move\ limit\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_abaa8d7fc01e0e0ac89d83191aba7daed}{stock\_move\_limit}}\ >\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a1522ee40bcaac9cbf86f1e8fde199b07}{total\_moves\_limit}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Stock\ move\ limit\ cannot\ be\ greater\ than\ total\ moves\ limit.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a770b1d055fdb0e8ee0c70d825636e72d}{gamma}}\ <=\ 0\ \textcolor{keywordflow}{or}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a770b1d055fdb0e8ee0c70d825636e72d}{gamma}}\ >\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Gamma\ must\ be\ between\ 0\ and\ 1.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a5ca165f79e54996a56a170556579b9b2}{epsilon\_start}}\ <\ 0\ \textcolor{keywordflow}{or}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a5ca165f79e54996a56a170556579b9b2}{epsilon\_start}}\ >\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Epsilon\ start\ must\ be\ greater\ than\ or\ equal\ to\ 0\ and\ '}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'less\ than\ 1.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a32bf3caf6858137be6a360466d0f64a5}{epsilon\_end}}\ <\ 0\ \textcolor{keywordflow}{or}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a32bf3caf6858137be6a360466d0f64a5}{epsilon\_end}}\ >\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Epsilon\ end\ must\ be\ greater\ than\ or\ equal\ to\ 0\ and\ '}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'less\ than\ 1.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a32bf3caf6858137be6a360466d0f64a5}{epsilon\_end}}\ >\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a5ca165f79e54996a56a170556579b9b2}{epsilon\_start}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Epsilon\ end\ cannot\ be\ greater\ than\ epsilon\ start.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a6518e644880a71443373816a2fd9cad3}{learning\_rate}}\ <=\ 0\ \textcolor{keywordflow}{or}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_a6518e644880a71443373816a2fd9cad3}{learning\_rate}}\ >\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Learning\ rate\ must\ be\ between\ 0\ and\ 1.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solver_params_afdaeb21e3c430f016e44c42fe671b2ab}{hidden\_layer\_size}}\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Hidden\ layer\ size\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00087}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver}{00087}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver}{SolitaireSolver}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00088}00088\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00093}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab8ce385c398d2f4226d3aaab2d05286b}{00093}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab8ce385c398d2f4226d3aaab2d05286b}{\_\_init\_\_}}(self,\ game,\ params,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ metric\_mode=False,\ save\_results=True):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00097}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{00097}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}\ =\ game}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00100}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{00100}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}\ =\ params}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00103}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab}{00103}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab}{\_\_metric\_mode}}\ =\ metric\_mode}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00106}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae26ffa7693b8bf896be01ab7e4d83ac4}{00106}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae26ffa7693b8bf896be01ab7e4d83ac4}{\_\_save\_results}}\ =\ save\_results}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00109}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}{00109}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}{\_\_memory}}\ =\ deque(maxlen\ =\ params.memory\_size)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00112}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{00112}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}}\ =\ (2\ *\ 7\ *\ 20)\ +\ (2\ *\ 5)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00115}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a46b2e0b800988feca7aff14ca2fe8f1c}{00115}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a46b2e0b800988feca7aff14ca2fe8f1c}{\_\_output\_size}}\ =\ 6}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ input\_sizes\ =\ [self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}},}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab053a77523714f5f434c64671260aed4}{\_\_input\_size}}]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ output\_sizes\ =\ [6,\ 5,\ 14,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 6,\ 5,\ 14]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00121}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{00121}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}}\ =\ torch.device(\textcolor{stringliteral}{'cuda'}\ \textcolor{keywordflow}{if}\ torch.cuda.is\_available()\ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'cpu'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00125}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{00125}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00128}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{00128}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00131}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}{00131}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}{\_\_optimizers}}\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a46b2e0b800988feca7aff14ca2fe8f1c}{\_\_output\_size}}):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{SolitaireNet}}(input\_sizes[a],\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.hidden\_layer\_size,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ output\_sizes[a]).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}}))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classsolitairesolver_1_1_solitaire_net}{SolitaireNet}}(input\_sizes[a],\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.hidden\_layer\_size,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ output\_sizes[a]).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}}))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}[a].load\_state\_dict(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a].state\_dict())}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}[a].eval()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}{\_\_optimizers}}.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ optim.Adam(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a].parameters(),}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lr\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.learning\_rate))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00147}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab3e1a72336a44e316f52689ca2168234}{00147}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab3e1a72336a44e316f52689ca2168234}{\_\_loss}}\ =\ nn.MSELoss()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a801010d5293216e43ed8cea22a83cb9c}{\_\_load\_nets}}():}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'No\ saved\ neural\ net\ present.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1}{\_\_scaler}}\ =\ torch.amp.GradScaler(\textcolor{stringliteral}{"{}cuda"{}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00152}00152\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00154}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa9bc4dfe577385bf95152f53aeebb890}{00154}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa9bc4dfe577385bf95152f53aeebb890}{\_\_save\_nets}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00155}00155\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}})):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ torch.save(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a].state\_dict(),}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'data/solver\_net\_'}\ +\ str(a)\ +\ \textcolor{stringliteral}{'.pt'})}
 \DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00158}00158\ }
 \DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00159}00159\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00161}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6197d59ca4cc919d94a91b250bdba1a3}{00161}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6197d59ca4cc919d94a91b250bdba1a3}{\_\_load\_net}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00161}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a801010d5293216e43ed8cea22a83cb9c}{00161}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a801010d5293216e43ed8cea22a83cb9c}{\_\_load\_nets}}(self):}
 \DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00162}00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}.load\_state\_dict(torch.load(\textcolor{stringliteral}{'data/solver\_net.pt'}))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00165}00165\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ FileNotFoundError:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00167}00167\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00168}00168\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00170}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad0f97011baf8bbf629030255a4d1b416}{00170}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad0f97011baf8bbf629030255a4d1b416}{\_\_save\_net}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00171}00171\ \ \ \ \ \ \ \ \ torch.save(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}.state\_dict(),\ \textcolor{stringliteral}{'data/solver\_net.pt'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00172}00172\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00173}00173\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00176}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a168e65d8715422f2fb8c543e5e4e2320}{00176}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a168e65d8715422f2fb8c543e5e4e2320}{train\_net}}(self,\ max\_epoch):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Normalizing\ training\ data}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00178}00178\ \ \ \ \ \ \ \ \ trans\_input\ =\ torch.Tensor(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\_\_input\_data}})\ /\ 52}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00179}00179\ \ \ \ \ \ \ \ \ trans\_output\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00180}00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}[0])):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ \ \ \ \ temp\_list\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}})):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp\_list.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}[b][a])}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ trans\_output.append(torch.Tensor(temp\_list))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00185}00185\ \ \ \ \ \ \ \ \ criterion\ =\ nn.CrossEntropyLoss()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00186}00186\ \ \ \ \ \ \ \ \ optimizer\ =\ optim.Adam(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}.parameters(),\ lr\ =\ 0.01)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00187}00187\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Used\ for\ displaying\ epoch\ results}}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ epoch\_div\ =\ 0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00189}00189\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ max\_epoch\ \%\ 100\ !=\ max\_epoch:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ epoch\_div\ =\ round(max\_epoch\ /\ 100)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ epoch\ \textcolor{keywordflow}{in}\ range(max\_epoch):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}.train()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ outputs\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}(trans\_input)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ optimizer.zero\_grad()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ total\_loss\ =\ 0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(trans\_output)):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loss\ =\ criterion(outputs[a],\ trans\_output[a])}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loss.backward(retain\_graph\ =\ \textcolor{keyword}{True})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ total\_loss\ +=\ loss.item()\ /\ 4}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ optimizer.step()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (epoch\ +\ 1)\ \%\ epoch\_div\ ==\ 0\ \textcolor{keywordflow}{and}\ epoch\_div\ !=\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{'Epoch\ \{epoch\ +\ 1\},\ Loss:\ \{total\_loss:.6f\}'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ epoch\ ==\ max\_epoch\ -\/\ 1:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ epoch\_div\ ==\ 0\ \textcolor{keywordflow}{or}\ (epoch\ +\ 1)\ \%\ epoch\_div\ !=\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{'Epoch\ \{epoch\ +\ 1\},\ Loss:\ \{total\_loss:.6f\}'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad0f97011baf8bbf629030255a4d1b416}{\_\_save\_net}}()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00207}00207\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00208}00208\ \ \ \ \ \textcolor{keyword}{def\ }test\_net(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ fail\_count\ =\ 0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00210}00210\ \ \ \ \ \ \ \ \ trans\_input\ =\ torch.Tensor(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a72834e76a0156ee0f5bf36c150c96e6a}{\_\_input\_data}})\ /\ 52}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ trans\_output\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}(trans\_input)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00212}00212\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}})):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ pass\_test\ =\ 1}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ actual\_list\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ expected\_list\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}[0])):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ soft\_max\ =\ trans\_output[b][a].softmax(dim\ =\ 0).tolist()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ actual\_value\ =\ soft\_max.index(max(soft\_max))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ actual\_list.append(actual\_value)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00220}00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ expected\_value\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}[a][b].index(}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00221}00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}}[a][b]))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00222}00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ expected\_list.append(expected\_value)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00223}00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ actual\_value\ !=\ expected\_value:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pass\_test\ *=\ 0}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ pass\_test:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'TEST\ FAILED\ \ \ Item:\ '}\ +\ str(a\ +\ 1)\ +\ \textcolor{stringliteral}{'\ Actual:\ '}\ +\ str(}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ actual\_list),}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'\ Expected:\ '}\ +\ str(expected\_list))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fail\_count\ +=\ 1}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ fail\_count\ >\ 0:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'TEST\ FAILED!'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'Set\ count:\ '}\ +\ str(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}})))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00233}00233\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'TEST\ PASSED!'})}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{'Set\ count:\ '}\ +\ str(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a108ca28176a6ee2428bede28162c6823}{\_\_output\_data}})))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00236}00236\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00237}00237\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00238}00238\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00240}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae0c9f3559a9149f1dc03b8ba5f921dc5}{00240}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae0c9f3559a9149f1dc03b8ba5f921dc5}{play\_game}}(self):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00241}00241\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.quit:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ game\_state\ =\ torch.Tensor([self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aee6607c7466bd7d708fe567a0a36d79e}{\_\_get\_input}}()])\ /\ 52}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ net\_output\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a861e3bd3360011d9ca5d04b2b18a87ef}{\_\_net}}(game\_state)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ move\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00245}00245\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(net\_output)):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00246}00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ soft\_max\ =\ net\_output[a][0].softmax(dim\ =\ 0).tolist()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00247}00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ move.append(soft\_max.index(max(soft\_max)))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00248}00248\ \ \ \ \ \ \ \ \ \ \ \ \ print(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a3cf9d36c82c8c4f47396c121e2a2fbde}{format\_move}}(move))}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00249}00249\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.run\_game()}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00250}00250\ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00251}00251\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00253}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a3cf9d36c82c8c4f47396c121e2a2fbde}{00253}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a3cf9d36c82c8c4f47396c121e2a2fbde}{format\_move}}(self,\ move):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ formatted\_move\ =\ []}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ entity\_names\ =\ [\textcolor{stringliteral}{'none'},\ \textcolor{stringliteral}{'stock\_reveal'},\ \textcolor{stringliteral}{'stock\_hidden'},}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'foundation'},\ \textcolor{stringliteral}{'tableau\_card'},\ \textcolor{stringliteral}{'tableau\_pile'}]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00257}00257\ \ \ \ \ \ \ \ \ card\_suits\ =\ [\textcolor{stringliteral}{'Club'},\ \textcolor{stringliteral}{'Spade'},\ \textcolor{stringliteral}{'Diamond'},\ \textcolor{stringliteral}{'Heart'}]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00258}00258\ \ \ \ \ \ \ \ \ card\_ranks\ =\ [\textcolor{stringliteral}{'A'},\ \textcolor{stringliteral}{'2'},\ \textcolor{stringliteral}{'3'},\ \textcolor{stringliteral}{'4'},\ \textcolor{stringliteral}{'5'},\ \textcolor{stringliteral}{'6'},\ \textcolor{stringliteral}{'7'},\ \textcolor{stringliteral}{'8'},\ \textcolor{stringliteral}{'9'},\ \textcolor{stringliteral}{'10'},}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Jack'},\ \textcolor{stringliteral}{'Queen'},\ \textcolor{stringliteral}{'King'}]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00260}00260\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(2):}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00261}00261\ \ \ \ \ \ \ \ \ \ \ \ \ formatted\_move.append(entity\_names[move[2\ *\ a]])}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00262}00262\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ move[2\ *\ a]\ ==\ 4:}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00263}00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_suit\ =\ card\_suits[int((move[2\ *\ a\ +\ 1]\ -\/\ 1)\ /\ 13)]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_rank\ =\ card\_ranks[int((move[2\ *\ a\ +\ 1]\ -\/\ 1)\ \%\ 13)]}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00265}00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ formatted\_move.append(card\_suit\ +\ \textcolor{stringliteral}{',\ '}\ +\ card\_rank)}
-\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00266}00266\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ formatted\_move}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}})):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a].load\_state\_dict(torch.load(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'data/solver\_net\_'}\ +\ str(a)\ +\ \textcolor{stringliteral}{'.pt'}))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}[a].load\_state\_dict(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a].state\_dict())}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ FileNotFoundError:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00172}00172\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00174}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{00174}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{\_\_get\_state}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ game\_state\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00176}00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a])):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00178}00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00180}00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].flipped:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].suit\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].rank\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00187}00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00189}00189\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock[self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].suit\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].rank\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00193}00193\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00196}00196\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a])):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][b]\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].suit\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx].rank\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ game\_state.append(0)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ game\_state}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00210}00210\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00211}00211\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00213}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a}{00213}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a}{\_\_get\_valid\_actions}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ action\_space\ =\ [[2,\ 0,\ 0,\ 0,\ 0,\ 0]]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00215}00215\ \ \ \ \ \ \ \ \ valid\_tableau\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ valid\_piles\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00217}00217\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(7):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(20):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00220}00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00221}00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\_idx\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00222}00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ <\ 19:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00223}00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b\ +\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_idx\ >=\ 0\ \textcolor{keywordflow}{and}\ \textcolor{keywordflow}{not}\ card.flipped:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valid\_tableau.append([card\_idx,\ next\_card\_idx])}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ ==\ 0\ \textcolor{keywordflow}{and}\ card\_idx\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valid\_piles.append(a)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ found\_ranks\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(4):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(13):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][b]\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00233}00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ b\ -\/\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00236}00236\ \ \ \ \ \ \ \ \ \ \ \ \ found\_ranks.append(rank)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00237}00237\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(valid\_tableau)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00238}00238\ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\_1\ =\ valid\_tableau[a][0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00239}00239\ \ \ \ \ \ \ \ \ \ \ \ \ card\_1\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx\_1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\_idx\_1\ =\ valid\_tableau[a][1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ next\_card\_idx\_1\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(valid\_tableau)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\_2\ =\ valid\_tableau[b][0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx\_2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00245}00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((card\_1.suit\ <\ 2\ \textcolor{keywordflow}{and}\ card\_2.suit\ >=\ 2)\ \textcolor{keywordflow}{or}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00246}00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (card\_1.suit\ >=\ 2\ \textcolor{keywordflow}{and}\ card\_2.suit\ <\ 2)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00247}00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ -\/\ card\_2.rank\ ==\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00248}00248\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00249}00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [4,\ card\_2.suit\ +\ 1,\ card\_2.rank}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +\ 1,\ 4,\ card\_1.suit\ +\ 1,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_1.rank\ +\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ ==\ 12:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(valid\_piles)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pile\_idx\ =\ valid\_piles[b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00257}00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [4,\ card\_1.suit\ +\ 1,\ card\_1.rank}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00258}00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +\ 1,\ 5,\ 0,\ pile\_idx\ +\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00260}00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00261}00261\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx\ >=\ 0\ \textcolor{keywordflow}{and}\ next\_card\_idx\_1\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00262}00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock[self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00263}00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx\_2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((card\_1.suit\ <\ 2\ \textcolor{keywordflow}{and}\ card\_2.suit\ >=\ 2)\ \textcolor{keywordflow}{or}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00265}00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (card\_1.suit\ >=\ 2\ \textcolor{keywordflow}{and}\ card\_2.suit\ <\ 2)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00266}00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ -\/\ card\_2.rank\ ==\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00267}00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00268}00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [1,\ 0,\ 0,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00269}00269\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4,\ card\_1.suit\ +\ 1,\ card\_1.rank\ +\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00270}00270\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00271}00271\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(len(found\_ranks)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00272}00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ found\_ranks[b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00273}00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[b][rank]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00274}00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx\_2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00275}00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_idx\_2\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00276}00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.suit\ ==\ card\_2.suit:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00277}00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (card\_1.rank\ -\/\ card\_2.rank\ ==\ 1\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00278}00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\_idx\_1\ <\ 0):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00279}00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00280}00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [4,\ card\_1.suit\ +\ 1,\ card\_1.rank\ +\ 1,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00281}00281\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3,\ b\ +\ 1,\ 0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00282}00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00283}00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00284}00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ ((card\_1.suit\ <\ 2\ \textcolor{keywordflow}{and}\ card\_2.suit\ >=\ 2)\ \textcolor{keywordflow}{or}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00285}00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (card\_1.suit\ >=\ 2\ \textcolor{keywordflow}{and}\ card\_2.suit\ <\ 2)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00286}00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (card\_1.rank\ -\/\ card\_2.rank\ ==\ 1\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00287}00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\_idx\_1\ <\ 0\ \textcolor{keywordflow}{and}\ rank\ !=\ 0):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00288}00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00289}00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [3,\ b\ +\ 1,\ 0,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00290}00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4,\ card\_1.suit\ +\ 1,\ card\_1.rank\ +\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00291}00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00292}00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00293}00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00294}00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ ==\ 0\ \textcolor{keywordflow}{and}\ rank\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00295}00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00296}00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [4,\ card\_1.suit\ +\ 1,\ card\_1.rank\ +\ 1,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00297}00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3,\ b\ +\ 1,\ 0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00298}00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00299}00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00300}00300\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00301}00301\ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\_1\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock[self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00302}00302\ \ \ \ \ \ \ \ \ \ \ \ \ card\_1\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx\_1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00303}00303\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ ==\ 12:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00304}00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(valid\_piles)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00305}00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pile\_idx\ =\ valid\_piles[a]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00306}00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00307}00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [1,\ 0,\ 0,\ 5,\ 0,\ pile\_idx\ +\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00308}00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00309}00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00310}00310\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(found\_ranks)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00311}00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ found\_ranks[a]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00312}00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][rank]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00313}00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_2\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx\_2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00314}00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_idx\_2\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00315}00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.suit\ ==\ card\_2.suit:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00316}00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ -\/\ card\_2.rank\ ==\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00317}00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00318}00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [1,\ 0,\ 0,\ 3,\ a\ +\ 1,\ 0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00319}00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00320}00320\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00321}00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00322}00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card\_1.rank\ ==\ 0\ \textcolor{keywordflow}{and}\ rank\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00323}00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\_space.append(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00324}00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [1,\ 0,\ 0,\ 3,\ a\ +\ 1,\ 0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00325}00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00326}00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00327}00327\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ action\_space}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00328}00328\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00329}00329\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00333}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614}{00333}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614}{\_\_get\_action}}(self,\ state,\ epsilon):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00334}00334\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ random.random()\ <\ epsilon:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00335}00335\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ random.choice(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a}{\_\_get\_valid\_actions}}()),\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00336}00336\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00337}00337\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ torch.no\_grad():}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00338}00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00339}00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tensor\_state\ =\ torch.torch.as\_tensor(np.asarray(state),}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00340}00340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dtype=torch.float32).unsqueeze(0).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00341}00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}})):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00342}00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ q\_values\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a](tensor\_state)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00343}00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action.append(q\_values.argmax().item())}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00344}00344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ action,\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00345}00345\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00346}00346\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00349}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5}{00349}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5}{\_\_format\_net\_action}}(self,\ action):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00350}00350\ \ \ \ \ \ \ \ \ trans\_action\ =\ action.copy()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00351}00351\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(trans\_action)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00352}00352\ \ \ \ \ \ \ \ \ \ \ \ \ trans\_action[a]\ =\ int(trans\_action[a])}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00353}00353\ \ \ \ \ \ \ \ \ trans\_action[1]\ -\/=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00354}00354\ \ \ \ \ \ \ \ \ trans\_action[2]\ -\/=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00355}00355\ \ \ \ \ \ \ \ \ trans\_action[4]\ -\/=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00356}00356\ \ \ \ \ \ \ \ \ trans\_action[5]\ -\/=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00357}00357\ \ \ \ \ \ \ \ \ entity\_names\ =\ [\textcolor{stringliteral}{'none'},\ \textcolor{stringliteral}{'stock\_reveal'},\ \textcolor{stringliteral}{'stock\_hidden'},}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00358}00358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'foundation'},\ \textcolor{stringliteral}{'tableau\_card'},\ \textcolor{stringliteral}{'tableau\_pile'}]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00359}00359\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ =\ entity\_names[trans\_action[0]]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00360}00360\ \ \ \ \ \ \ \ \ match\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00361}00361\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \textcolor{stringliteral}{'foundation'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00362}00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]\ =\ trans\_action[1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00363}00363\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \textcolor{stringliteral}{'tableau\_card'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00364}00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ trans\_action[1]\ >=\ 0\ \textcolor{keywordflow}{and}\ trans\_action[2]\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00365}00365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ 13\ *\ trans\_action[1]\ +\ trans\_action[2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00366}00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]\ =\ card\_idx}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00367}00367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00368}00368\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00369}00369\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \textcolor{stringliteral}{'tableau\_pile'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00370}00370\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]\ =\ trans\_action[2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00371}00371\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \_:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00372}00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]\ =\ trans\_action[1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00373}00373\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[0]\ =\ entity\_names[trans\_action[3]]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00374}00374\ \ \ \ \ \ \ \ \ match\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[0]:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00375}00375\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \textcolor{stringliteral}{'foundation'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00376}00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[1]\ =\ trans\_action[4]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00377}00377\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \textcolor{stringliteral}{'tableau\_card'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00378}00378\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ trans\_action[4]\ >=\ 0\ \textcolor{keywordflow}{and}\ trans\_action[5]\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00379}00379\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ 13\ *\ trans\_action[4]\ +\ trans\_action[5]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00380}00380\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[1]\ =\ card\_idx}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00381}00381\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00382}00382\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[1]\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00383}00383\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \textcolor{stringliteral}{'tableau\_pile'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00384}00384\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[1]\ =\ trans\_action[5]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00385}00385\ \ \ \ \ \ \ \ \ \ \ \ \ case\ \_:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00386}00386\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[1]\ =\ trans\_action[4]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00387}00387\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00388}00388\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00390}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab49a1d325f0bed781ef646d596908b60}{00390}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab49a1d325f0bed781ef646d596908b60}{\_\_get\_reward}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00391}00391\ \ \ \ \ \ \ \ \ action\_space\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a31cf4c28dc5887c3849984656656618a}{\_\_get\_valid\_actions}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00392}00392\ \ \ \ \ \ \ \ \ prev\_row\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00393}00393\ \ \ \ \ \ \ \ \ prev\_col\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00394}00394\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ ==\ \textcolor{stringliteral}{'tableau\_card'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00395}00395\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(7):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00396}00396\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(20):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00397}00397\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b]\ ==\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00398}00398\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ prev\_col\ =\ a}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00399}00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ prev\_row\ =\ b}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00400}00400\ \ \ \ \ \ \ \ \ prev\_stock\_idx\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00401}00401\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ ==\ \textcolor{stringliteral}{'stock\_reveal'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00402}00402\ \ \ \ \ \ \ \ \ \ \ \ \ prev\_stock\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock[self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.stock\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00403}00403\ \ \ \ \ \ \ \ \ prev\_found\_idx\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00404}00404\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ ==\ \textcolor{stringliteral}{'foundation'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00405}00405\ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00406}00406\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(13):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00407}00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]][a]\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00408}00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ a\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00409}00409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ a\ -\/\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00410}00410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00411}00411\ \ \ \ \ \ \ \ \ \ \ \ \ prev\_found\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[1]][}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00412}00412\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00413}00413\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity\ ==\ [\textcolor{stringliteral}{'stock\_hidden'},\ -\/1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00414}00414\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity\ ==\ [\textcolor{stringliteral}{'none'},\ -\/1]):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00415}00415\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.increment\_stock()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00416}00416\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ len(action\_space)\ >\ 1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00417}00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00418}00418\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00419}00419\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00420}00420\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.move\_cards():}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00421}00421\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.card\_flipped:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00422}00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00423}00423\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity[0]\ ==\ \textcolor{stringliteral}{'foundation'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00424}00424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00425}00425\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ ==\ \textcolor{stringliteral}{'tableau\_card'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00426}00426\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ prev\_row\ !=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00427}00427\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[prev\_col][prev\_row\ -\/\ 1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00428}00428\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[next\_card\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00429}00429\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00430}00430\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(4):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00431}00431\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00432}00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(13):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00433}00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][b]\ <\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00434}00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00435}00435\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rank\ =\ b\ -\/\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00436}00436\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00437}00437\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ found\_card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.found\_idxs[a][rank]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00438}00438\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ found\_card\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[found\_card\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00439}00439\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ found\_card\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00440}00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (next\_card.suit\ ==\ found\_card.suit\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00441}00441\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_card.rank\ -\/\ found\_card.rank\ ==\ 1):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00442}00442\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00443}00443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00444}00444\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00445}00445\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00446}00446\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[prev\_col][prev\_row]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00447}00447\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ card\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[card\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00448}00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ card.rank\ ==\ 12:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00449}00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00450}00450\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ ==\ \textcolor{stringliteral}{'stock\_reveal'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00451}00451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ prev\_stock\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[prev\_stock\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00452}00452\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00453}00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(7):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00454}00454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(20):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00455}00455\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00456}00456\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[tableau\_card\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00457}00457\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ tableau\_card\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00458}00458\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ prev\_stock.rank\ ==\ 12:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00459}00459\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ tableau\_card.rank\ ==\ 12:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00460}00460\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ !=\ 0\ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00461}00461\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/\ 1]\ ==\ -\/1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00462}00462\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00463}00463\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00464}00464\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tableau\_card.rank\ ==\ prev\_stock.rank\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00465}00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (prev\_stock.suit\ >=\ 2\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00466}00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card.suit\ >=\ 2)\ \textcolor{keywordflow}{or}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00467}00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (prev\_stock.suit\ <\ 2\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00468}00468\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card.suit\ <\ 2)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00469}00469\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00470}00470\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00471}00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b\ -\/\ 1]\ ==\ -\/1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00472}00472\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00473}00473\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity[0]\ ==\ \textcolor{stringliteral}{'foundation'}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00474}00474\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ prev\_found\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[prev\_found\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00475}00475\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00476}00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(7):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00477}00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(20):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00478}00478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card\_idx\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00479}00479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.cards[tableau\_card\_idx]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00480}00480\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ tableau\_card\_idx\ >=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00481}00481\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (prev\_found.rank\ -\/\ tableau\_card.rank\ ==\ 1\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00482}00482\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (prev\_found.suit\ >=\ 2\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00483}00483\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card.suit\ <\ 2)\ \textcolor{keywordflow}{or}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00484}00484\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (prev\_found.suit\ >=\ 2\ \textcolor{keywordflow}{and}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00485}00485\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tableau\_card.suit\ <\ 2)):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00486}00486\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ b\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00487}00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00488}00488\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.tableau[a][b\ -\/\ 1]\ ==\ -\/1:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00489}00489\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00490}00490\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00491}00491\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\ =\ -\/1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00492}00492\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00493}00493\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1,\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00494}00494\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ reward,\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00495}00495\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00496}00496\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00499}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8266565f1dc3e53f6f1984504cacc319}{00499}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8266565f1dc3e53f6f1984504cacc319}{\_\_step\_game}}(self,\ action):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00500}00500\ \ \ \ \ \ \ \ \ state\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{\_\_get\_state}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00501}00501\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5}{\_\_format\_net\_action}}(action)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00502}00502\ \ \ \ \ \ \ \ \ reward,\ valid\_move\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab49a1d325f0bed781ef646d596908b60}{\_\_get\_reward}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00503}00503\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ valid\_move:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00504}00504\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.get\_move\_score()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00505}00505\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.run\_game()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00506}00506\ \ \ \ \ \ \ \ \ next\_state\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{\_\_get\_state}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00507}00507\ \ \ \ \ \ \ \ \ dones\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.win}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00508}00508\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ state,\ action,\ reward,\ next\_state,\ dones}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00509}00509\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00510}00510\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00512}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_acdc767487131a77c93e96369771a0f0a}{00512}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_acdc767487131a77c93e96369771a0f0a}{\_\_q\_learn}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00513}00513\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}{\_\_memory}})\ <\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.batch\_size:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00514}00514\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00515}00515\ \ \ \ \ \ \ \ \ minibatch\ =\ random.sample(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}{\_\_memory}},\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.batch\_size)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00516}00516\ \ \ \ \ \ \ \ \ states,\ actions,\ rewards,\ next\_states,\ dones\ =\ zip(*minibatch)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00517}00517\ \ \ \ \ \ \ \ \ states\ =\ torch.as\_tensor(np.asarray(states),\ dtype=torch.float32).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00518}00518\ \ \ \ \ \ \ \ \ actions\ =\ torch.as\_tensor(np.asarray(actions),\ dtype=torch.float32).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00519}00519\ \ \ \ \ \ \ \ \ rewards\ =\ torch.torch.as\_tensor(np.asarray(rewards),}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00520}00520\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dtype=torch.float32).unsqueeze(1).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00521}00521\ \ \ \ \ \ \ \ \ next\_states\ =\ torch.as\_tensor(np.asarray(next\_states),}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00522}00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dtype=torch.float32).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00523}00523\ \ \ \ \ \ \ \ \ dones\ =\ torch.as\_tensor(np.asarray(dones),\ dtype=torch.float32).unsqueeze(1).to(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae441abe8d76685f40635e99d0c38c431}{\_\_device}})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00524}00524\ \ \ \ \ \ \ \ \ loss\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00525}00525\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}})):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00526}00526\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}{\_\_optimizers}}[a].zero\_grad()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00527}00527\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ torch.autocast(device\_type=\textcolor{stringliteral}{'cuda'},\ dtype=torch.float16):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00528}00528\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ q\_values\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a](states)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00529}00529\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ indices\ =\ actions[:,\ a].unsqueeze(1).to(dtype=torch.int64)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00530}00530\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ current\_q\ =\ q\_values.gather(1,\ indices)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00531}00531\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ torch.no\_grad():}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00532}00532\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_actions\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a](next\_states)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00533}00533\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_indices\ =\ next\_actions.argmax(dim=1,\ keepdim=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00534}00534\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_q\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}[a](next\_states).gather(1,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00535}00535\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_indices)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00536}00536\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_q\ =\ rewards\ +\ (self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.gamma\ *\ next\_q}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00537}00537\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\ (1\ -\/\ dones))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00538}00538\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loss\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab3e1a72336a44e316f52689ca2168234}{\_\_loss}}(current\_q,\ target\_q)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00539}00539\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1}{\_\_scaler}}.scale(loss).backward()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00540}00540\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1}{\_\_scaler}}.step(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a945689b6f9ed664a163bcb61adc87107}{\_\_optimizers}}[a])}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00541}00541\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a6ff9a31898c530716379f17cdff519a1}{\_\_scaler}}.update()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00542}00542\ \ \ \ \ \ \ \ \ \ \ \ \ loss\_list.append(loss.item())}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00543}00543\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ sum(loss\_list)\ /\ len(loss\_list)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00544}00544\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00545}00545\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00547}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a5d215f54b9c8eb4a85af6174045b085e}{00547}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a5d215f54b9c8eb4a85af6174045b085e}{\_\_soft\_update}}(self):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00548}00548\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(len(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}})):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00549}00549\ \ \ \ \ \ \ \ \ \ \ \ \ target\_dict\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}[a].state\_dict()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00550}00550\ \ \ \ \ \ \ \ \ \ \ \ \ policy\_dict\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4f74355802738027f12059eb4b0a36fc}{\_\_policy\_nets}}[a].state\_dict()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00551}00551\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ key\ \textcolor{keywordflow}{in}\ target\_dict.keys():}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00552}00552\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_dict[key]\ =\ (policy\_dict[key]\ *\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.tau\ +}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00553}00553\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_dict[key]\ *\ (1\ -\/\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.tau))}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00554}00554\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a33495e3932c632e8fe9f3afb49105dbf}{\_\_target\_nets}}[a].load\_state\_dict(target\_dict)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00555}00555\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00556}00556\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00560}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a80c091be2694b18946ec9fab769b56d0}{00560}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a80c091be2694b18946ec9fab769b56d0}{train\_dqn}}(self,\ max\_episodes,\ explore\_cutoff):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00561}00561\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ max\_episodes\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00562}00562\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Max\ episodes\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00563}00563\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ explore\_cutoff\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00564}00564\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Exploration\ cutoff\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00565}00565\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ explore\_cutoff\ >\ max\_episodes:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00566}00566\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Exploration\ cutoff\ cannot\ be\ greater\ than\ max\ '}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00567}00567\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'episodes.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00568}00568\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.disable\_render:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00569}00569\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Disable\ render\ mode\ must\ be\ enabled.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00570}00570\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.disable\_clicks:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00571}00571\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Disable\ clicks\ mode\ must\ be\ enabled.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00572}00572\ \ \ \ \ \ \ \ \ episode\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00573}00573\ \ \ \ \ \ \ \ \ loss\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00574}00574\ \ \ \ \ \ \ \ \ reward\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00575}00575\ \ \ \ \ \ \ \ \ score\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00576}00576\ \ \ \ \ \ \ \ \ epsilon\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00577}00577\ \ \ \ \ \ \ \ \ guess\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00578}00578\ \ \ \ \ \ \ \ \ success\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00579}00579\ \ \ \ \ \ \ \ \ fail\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00580}00580\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.linear\_decay:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00581}00581\ \ \ \ \ \ \ \ \ \ \ \ \ epsilon\_decay\ =\ (}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00582}00582\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.epsilon\_start\ -\/\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.epsilon\_end)\ /}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00583}00583\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ explore\_cutoff}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00584}00584\ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00585}00585\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00586}00586\ \ \ \ \ \ \ \ \ \ \ \ \ epsilon\_decay\ =\ (}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00587}00587\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.epsilon\_end\ /\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.epsilon\_start)\ **}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00588}00588\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (1\ /\ explore\_cutoff)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00589}00589\ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00590}00590\ \ \ \ \ \ \ \ \ epsilon\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.epsilon\_start}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00591}00591\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ episode\ \textcolor{keywordflow}{in}\ range(max\_episodes):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00592}00592\ \ \ \ \ \ \ \ \ \ \ \ \ guess\_count\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00593}00593\ \ \ \ \ \ \ \ \ \ \ \ \ success\_count\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00594}00594\ \ \ \ \ \ \ \ \ \ \ \ \ fail\_count\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00595}00595\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.reset\_game()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00596}00596\ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{\_\_get\_state}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00597}00597\ \ \ \ \ \ \ \ \ \ \ \ \ total\_reward\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00598}00598\ \ \ \ \ \ \ \ \ \ \ \ \ avg\_loss\_list\ =\ []}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00599}00599\ \ \ \ \ \ \ \ \ \ \ \ \ stock\_move\_count\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00600}00600\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ move\ \textcolor{keywordflow}{in}\ range(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.total\_moves\_limit):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00601}00601\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action,\ model\_used\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614}{\_\_get\_action}}(state,\ epsilon)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00602}00602\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ step\_result\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8266565f1dc3e53f6f1984504cacc319}{\_\_step\_game}}(action)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00603}00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ model\_used:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00604}00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ step\_result[2]\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00605}00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ success\_count\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00606}00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00607}00607\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fail\_count\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00608}00608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00609}00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ guess\_count\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00610}00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a4a909b4365847ca3d569997987028a2d}{\_\_memory}}.append(step\_result)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00611}00611\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ step\_result[3]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00612}00612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ total\_reward\ +=\ step\_result[2]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00613}00613\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity\ ==\ [\textcolor{stringliteral}{'stock\_hidden'},\ -\/1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00614}00614\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity\ ==\ [\textcolor{stringliteral}{'none'},\ -\/1]):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00615}00615\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stock\_move\_count\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00616}00616\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00617}00617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stock\_move\_count\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00618}00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (step\_result[4]\ \textcolor{keywordflow}{or}\ stock\_move\_count\ ==}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00619}00619\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.stock\_move\_limit):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00620}00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00621}00621\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (move\ +\ 1)\ \%\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.q\_learn\_freq\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00622}00622\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loss\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_acdc767487131a77c93e96369771a0f0a}{\_\_q\_learn}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00623}00623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ avg\_loss\_list.append(loss)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00624}00624\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a5d215f54b9c8eb4a85af6174045b085e}{\_\_soft\_update}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00625}00625\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ epsilon\ >\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.epsilon\_end:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00626}00626\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_af5e06d44208817a436670734acbd027d}{\_\_params}}.linear\_decay:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00627}00627\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ epsilon\ -\/=\ epsilon\_decay}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00628}00628\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00629}00629\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ epsilon\ *=\ epsilon\_decay}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00630}00630\ \ \ \ \ \ \ \ \ \ \ \ \ loss\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00631}00631\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ len(avg\_loss\_list)\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00632}00632\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loss\ =\ sum(avg\_loss\_list)\ /\ len(avg\_loss\_list)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00633}00633\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab}{\_\_metric\_mode}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00634}00634\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ episode\_list.append(episode)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00635}00635\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loss\_list.append(loss)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00636}00636\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reward\_list.append(total\_reward)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00637}00637\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ score\_list.append(self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.score)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00638}00638\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ epsilon\_list.append(epsilon)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00639}00639\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ guess\_list.append(guess\_count)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00640}00640\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ success\_list.append(success\_count)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00641}00641\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fail\_list.append(fail\_count)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00642}00642\ \ \ \ \ \ \ \ \ \ \ \ \ print(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00643}00643\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Episode:\ \{episode\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00644}00644\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Loss:\ \{loss:.3f\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00645}00645\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Reward:\ \{total\_reward:.3f\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00646}00646\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Score:\ \{self.\_\_game.score\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00647}00647\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Epsilon:\ \{epsilon:.3f\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00648}00648\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Guess\ Count:\ \{guess\_count\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00649}00649\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Success\ Count:\ \{success\_count\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00650}00650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Fail\ Count:\ \{fail\_count\}"{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00651}00651\ \ \ \ \ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00652}00652\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae776ef309cf5aa0d13f31582fa5394ab}{\_\_metric\_mode}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00653}00653\ \ \ \ \ \ \ \ \ \ \ \ \ data\ =\ \{\textcolor{stringliteral}{'Episode'}:\ episode\_list,\ \textcolor{stringliteral}{'Loss'}:\ loss\_list,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00654}00654\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Reward'}:\ reward\_list,\ \textcolor{stringliteral}{'Score'}:\ score\_list,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00655}00655\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Epsilon'}:\ epsilon\_list,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00656}00656\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Guess'}:\ guess\_list,\ \textcolor{stringliteral}{'Success'}:\ success\_list,}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00657}00657\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Fail'}:\ fail\_list\}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00658}00658\ \ \ \ \ \ \ \ \ \ \ \ \ df\ =\ pd.DataFrame(data)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00659}00659\ \ \ \ \ \ \ \ \ \ \ \ \ df.to\_excel(\textcolor{stringliteral}{'metrics/results.xlsx'},\ sheet\_name=\textcolor{stringliteral}{'Results'},}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00660}00660\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ index=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00661}00661\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ae26ffa7693b8bf896be01ab7e4d83ac4}{\_\_save\_results}}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00662}00662\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_aa9bc4dfe577385bf95152f53aeebb890}{\_\_save\_nets}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00663}00663\ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00664}00664\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00668}\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad7600b47115646ecb5e623fd58ff1e62}{00668}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ad7600b47115646ecb5e623fd58ff1e62}{run\_solver}}(self,\ games\_limit,\ moves\_limit):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00669}00669\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ games\_limit\ <=0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00670}00670\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Games\ limit\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00671}00671\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ moves\_limit\ <=\ 0:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00672}00672\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Moves\ limit\ must\ be\ greater\ than\ 0.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00673}00673\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.disable\_render:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00674}00674\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Disable\ render\ mode\ must\ not\ be\ enabled.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00675}00675\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.disable\_clicks:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00676}00676\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}\ ValueError(\textcolor{stringliteral}{'Disable\ clicks\ mode\ must\ be\ enabled.'})}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00677}00677\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ a\ \textcolor{keywordflow}{in}\ range(games\_limit):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00678}00678\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.reset\_game()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00679}00679\ \ \ \ \ \ \ \ \ \ \ \ \ moves\ =\ 0}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00680}00680\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ b\ \textcolor{keywordflow}{in}\ range(moves\_limit):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00681}00681\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ moves\ =\ b}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00682}00682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ab1e0a6da7f009926a7d57b70ac204a27}{\_\_get\_state}}()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00683}00683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ action\ =\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_ada9cac0589437f84faceca4d3490d614}{\_\_get\_action}}(state,\ 0)[0]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00684}00684\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a189e4a4cb87a6737270a7659362278b5}{\_\_format\_net\_action}}(action)}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00685}00685\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.src\_entity\ ==\ [\textcolor{stringliteral}{'stock\_hidden'},\ -\/1]}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00686}00686\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.dest\_entity\ ==\ [\textcolor{stringliteral}{'none'},\ -\/1]):}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00687}00687\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.increment\_stock()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00688}00688\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00689}00689\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.move\_cards()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00690}00690\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.get\_move\_score()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00691}00691\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.run\_game()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00692}00692\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.draw\_game()}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00693}00693\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classsolitairesolver_1_1_solitaire_solver_a8d3cd3796193b5a674ff12bde80ddc20}{\_\_game}}.win:}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00694}00694\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00695}00695\ \ \ \ \ \ \ \ \ \ \ \ \ print(}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00696}00696\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Game:\ \{a\ +\ 1\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00697}00697\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Score:\ \{self.\_\_game.score\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00698}00698\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Moves:\ \{moves\ +\ 1\},\ "{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00699}00699\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{"{}Win:\ \{self.\_\_game.win\}"{}}}
+\DoxyCodeLine{\Hypertarget{solitairesolver_8py_source_l00700}00700\ \ \ \ \ \ \ \ \ \ \ \ \ )}
 
 \end{DoxyCode}
