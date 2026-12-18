@@ -97,10 +97,9 @@ var NAVTREEINDEX0 =
 "functions_vars.html":[0,3,2],
 "hierarchy.html":[0,2],
 "index.html":[],
-"main_8py_source.html":[1,0,0],
 "pages.html":[],
-"solitaire_8py.html":[1,0,1],
-"solitaire_8py_source.html":[1,0,1],
-"solitairesolver_8py.html":[1,0,2],
-"solitairesolver_8py_source.html":[1,0,2]
+"solitaire_8py.html":[1,0,0],
+"solitaire_8py_source.html":[1,0,0],
+"solitairesolver_8py.html":[1,0,1],
+"solitairesolver_8py_source.html":[1,0,1]
 };
